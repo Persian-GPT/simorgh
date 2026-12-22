@@ -163,6 +163,7 @@
   .safe div:hover{background:linear-gradient(90deg,transparent,rgba(227,180,100,.05));padding-inline-start:14px}
   .safe svg{width:20px;height:20px;flex:none;color:var(--gold)}
   .safe p{margin:0;color:var(--mute)}
+.safe a,.note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 
   table{width:100%;border-collapse:collapse}
   td,th{padding:15px 22px;text-align:start}
@@ -339,19 +340,24 @@
       <div class="card rv" style="--d:2"><div class="ico"><svg><use href="#i-term"/></svg></div><h3 data-t="linux">لینوکس</h3>
         <ol class="steps" data-t="linuxSteps"><li>مخزن رو از GitHub بگیر</li><li>دستور نصب README رو اجرا کن</li><li>برنامه رو اجرا کن</li></ol></div>
     </div>
-    <p class="note" data-t="soon">برنامه‌ی داوطلب در حال ساخته؛ به‌زودی لینکش این‌جا میاد.</p>
+    <p class="note" data-t="soon">برنامه‌ی داوطلب هنوز باز نشده؛ به‌زودی لینکش این‌جا میاد. تا اون موقع می‌تونی <a href="https://github.com/Persian-GPT/simorgh/blob/main/volunteer/README.md" target="_blank" rel="noopener">راهنمای برنامه</a> رو بخونی.</p>
   </section>
 
   <section id="safe">
     <div class="head rv"><div class="eyebrow" data-t="eSafe">۰۴ · خیالت راحت</div><h2 data-t="sSafe">امنیت و شفافیت</h2></div>
     <div class="safe">
-      <div class="rv" style="--d:0"><svg><use href="#i-piece"/></svg><p data-t="s1">برنامه فقط تکه‌ای از مدل رو آموزش می‌ده و نتیجه رو می‌فرسته؛ کار دیگه‌ای نمی‌کنه.</p></div>
-      <div class="rv" style="--d:1"><svg><use href="#i-lock"/></svg><p data-t="s2">به فایل‌های شخصیت هیچ دسترسی‌ای نداره.</p></div>
-      <div class="rv" style="--d:2"><svg><use href="#i-eye"/></svg><p data-t="s3">کدش کامل بازه و هر کسی می‌تونه بخونه‌ش.</p></div>
-      <div class="rv" style="--d:3"><svg><use href="#i-stop"/></svg><p data-t="s4">هر وقت خواستی با یه کلیک می‌بندیش.</p></div>
-      <div class="rv" style="--d:4"><svg><use href="#i-moon"/></svg><p data-t="s5">حالت «فقط شب‌ها» داره.</p></div>
-      <div class="rv" style="--d:5"><svg><use href="#i-bolt"/></svg><p data-t="s6">حالت «حداکثر ۷۰٪ قدرت» داره، چون برق با خودته.</p></div>
+      <div class="rv" style="--d:0"><svg><use href="#i-code"/></svg><p data-t="s3">کدش کامل بازه و هر کسی می‌تونه بخونه‌ش: <a href="https://github.com/Persian-GPT/simorgh/tree/main/volunteer" target="_blank" rel="noopener">کد برنامه‌ی داوطلب روی GitHub</a> · <a href="https://github.com/Persian-GPT/simorgh/blob/main/LICENSE" target="_blank" rel="noopener">مجوز MIT</a></p></div>
+      <div class="rv" style="--d:1"><svg><use href="#i-piece"/></svg><p data-t="s1">برنامه فقط تکه‌ای از مدل رو آموزش می‌ده و نتیجه رو می‌فرسته؛ کار دیگه‌ای نمی‌کنه.</p></div>
+      <div class="rv" style="--d:2"><svg><use href="#i-down"/></svg><p data-t="s7">فقط دو چیز دانلود می‌کنه: مدل مشترک و متن‌های عمومی فارسی <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2" target="_blank" rel="noopener">FineWeb-2</a>.</p></div>
+      <div class="rv" style="--d:3"><svg><use href="#i-lock"/></svg><p data-t="s2">به فایل‌های شخصیت هیچ دسترسی‌ای نداره.</p></div>
+      <div class="rv" style="--d:4"><svg><use href="#i-eye"/></svg><p data-t="s8">چیزی که فرستاده می‌شه: تغییرات مدل، اسمی که خودت می‌نویسی، مدل کارت گرافیکت و مدت کار. همه‌ی فرستاده‌ها عمومی‌ان و هر کسی می‌تونه ببینه‌شون: <a href="https://huggingface.co/datasets/simorgh-lm/simorgh-inbox/discussions" target="_blank" rel="noopener">صندوق نتیجه‌ها</a></p></div>
+      <div class="rv" style="--d:5"><svg><use href="#i-lock"/></svg><p data-t="s9">توکن Hugging Face فقط اجازه‌ی فرستادن پیشنهاد (PR) داره و نمی‌تونه چیزی از حسابت پاک یا عوض کنه. فقط روی کامپیوتر خودت ذخیره می‌شه و هر وقت خواستی از <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">این صفحه</a> پاکش می‌کنی.</p></div>
+      <div class="rv" style="--d:6"><svg><use href="#i-chip"/></svg><p data-t="s10">هر نتیجه قبل از اضافه شدن به مدل چک می‌شه و نتیجه‌ی خراب یا عجیب رد می‌شه: <a href="https://github.com/Persian-GPT/simorgh/blob/main/volunteer/aggregate.py" target="_blank" rel="noopener">کد بررسی</a>. مدل مشترک و آمار هم عمومیه: <a href="https://huggingface.co/simorgh-lm/simorgh-volunteer" target="_blank" rel="noopener">مدل داوطلبی</a></p></div>
+      <div class="rv" style="--d:7"><svg><use href="#i-stop"/></svg><p data-t="s4">هر وقت خواستی با یه کلیک می‌بندیش.</p></div>
+      <div class="rv" style="--d:8"><svg><use href="#i-moon"/></svg><p data-t="s5">حالت «فقط شب‌ها» (۲۲ تا ۸ صبح) داره.</p></div>
+      <div class="rv" style="--d:9"><svg><use href="#i-bolt"/></svg><p data-t="s6">قدرتش رو خودت تنظیم می‌کنی (پیش‌فرض ۷۰٪)، چون برق با خودته.</p></div>
     </div>
+    <p class="note" data-t="safeNote">لینک‌های Hugging Face (صندوق نتیجه‌ها و مدل داوطلبی) از روزی که برنامه شروع بشه باز می‌شن.</p>
   </section>
 
   <section id="fame">
@@ -428,12 +434,18 @@ const EN = {
   hwList:"<li>NVIDIA GPU with 8 GB or more</li><li>16 GB RAM</li><li>20 GB free disk</li><li>Stable internet</li>",
   win:"Windows", winSteps:"<li>Download the app from GitHub</li><li>Run it and pick a work mode</li><li>Press Start. Done!</li>",
   linux:"Linux", linuxSteps:"<li>Clone the repo from GitHub</li><li>Run the README install command</li><li>Start the app</li>",
-  soon:"The volunteer app is being built; its link will appear here soon.",
+  soon:"The volunteer app isn't open yet; its link will appear here soon. Meanwhile you can read <a href=\"https://github.com/Persian-GPT/simorgh/blob/main/volunteer/README.md\" target=\"_blank\" rel=\"noopener\">the app guide</a>.",
   eSafe:"04 · PEACE OF MIND", sSafe:"Safety and transparency",
   s1:"The app only trains a piece of the model and sends the result; nothing else.",
-  s2:"It has no access to your personal files.", s3:"Its code is fully open for anyone to read.",
-  s4:"Close it any time with one click.", s5:"It has a \"nights only\" mode.",
-  s6:"It has a \"max 70% power\" mode, since you pay for the electricity.",
+  s2:"It has no access to your personal files.",
+  s3:"Its code is fully open for anyone to read: <a href=\"https://github.com/Persian-GPT/simorgh/tree/main/volunteer\" target=\"_blank\" rel=\"noopener\">volunteer app code on GitHub</a> · <a href=\"https://github.com/Persian-GPT/simorgh/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT license</a>",
+  s7:"It downloads only two things: the shared model and public Persian text from <a href=\"https://huggingface.co/datasets/HuggingFaceFW/fineweb-2\" target=\"_blank\" rel=\"noopener\">FineWeb-2</a>.",
+  s8:"What it sends: the model changes, the name you type, your GPU model and how long it worked. Everything sent is public for anyone to see: <a href=\"https://huggingface.co/datasets/simorgh-lm/simorgh-inbox/discussions\" target=\"_blank\" rel=\"noopener\">results inbox</a>",
+  s9:"The Hugging Face token can only open suggestions (PRs); it can't delete or change anything in your account. It is stored only on your computer, and you can revoke it any time on <a href=\"https://huggingface.co/settings/tokens\" target=\"_blank\" rel=\"noopener\">this page</a>.",
+  s10:"Every result is checked before it joins the model; broken or odd results are rejected: <a href=\"https://github.com/Persian-GPT/simorgh/blob/main/volunteer/aggregate.py\" target=\"_blank\" rel=\"noopener\">checking code</a>. The shared model and stats are public too: <a href=\"https://huggingface.co/simorgh-lm/simorgh-volunteer\" target=\"_blank\" rel=\"noopener\">volunteer model</a>",
+  s4:"Close it any time with one click.", s5:"It has a \"nights only\" mode (10 pm to 8 am).",
+  s6:"You set its power yourself (70% by default), since you pay for the electricity.",
+  safeNote:"The Hugging Face links (results inbox and volunteer model) open once the program starts.",
   eFame:"05 · THANK YOU", sFame:"Hall of fame", name:"Name", gpuH:"GPU hours",
   fameEmpty:"You could be the first contributor.",
   eStory:"06 · HOW IT STARTED", sStory:"Project story",

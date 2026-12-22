@@ -246,5 +246,6 @@ $("q").oninput = () => {
 $("q").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } };
 $("clear").onclick = () => { if (busy) return; lines.length = 0; $("log").innerHTML = ""; $("clear").hidden = true; $("q").focus(); };
 </script>
+<script src="../support.js" defer></script>
 </body>
 </html>

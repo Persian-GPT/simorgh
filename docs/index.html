@@ -675,5 +675,6 @@ fetch("https://simorgh-lm-coordinator.hf.space/status.json").then(r => r.ok ? r.
     s.contributors.map((c,i) => `<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${Math.round(c.hours)}</td></tr>`).join("");
 }).catch(() => {});
 </script>
+<script src="support.js" defer></script>
 </body>
 </html>

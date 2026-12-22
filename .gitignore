@@ -13,3 +13,5 @@ distributed/tmp/
 *.err
 .env
 posts.md
+
+support/admin.json

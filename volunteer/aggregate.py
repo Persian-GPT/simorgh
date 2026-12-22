@@ -168,11 +168,24 @@ class Owner:
         if time.time() - self.private.get("synced_at", 0) < FOLLOW_EVERY:
             return
         copy = WORK / "follow.pt"
+        mtime = p.stat().st_mtime
         shutil.copyfile(p, copy)
-        self.private["follow_mtime"] = p.stat().st_mtime
+        self.sync(copy)   # if this fails, the file is looked at again next time
+        self.private["follow_mtime"] = mtime
         self.save_private()
-        self.sync(copy)
         copy.unlink(missing_ok=True)
+
+    def repair(self):
+        """A publish that died halfway (network) leaves this computer ahead of Hugging Face: send it again."""
+        try:
+            remote = self.store.state()["version"]
+        except Exception:
+            return   # offline, or nothing published yet
+        if self.state and remote < self.state["version"] and (WORK / "global.pt").exists():
+            print(f"Hugging Face still has version {remote}; sending version {self.state['version']} again.", flush=True)
+            self.store.publish({n: WORK / n for n in ("global.pt", "state.json", "status.json")},
+                               f"version {self.state['version']} (sent again after an interrupted upload)")
+            print(f"Version {self.state['version']} is on Hugging Face.", flush=True)
 
     def set_paused(self, paused):
         self.state["paused"] = paused
@@ -312,6 +325,7 @@ if __name__ == "__main__":
         while True:
             try:
                 o = Owner()
+                o.repair()
                 if os.environ.get("FOLLOW"):
                     o.follow(os.environ["FOLLOW"])
                 o.once()

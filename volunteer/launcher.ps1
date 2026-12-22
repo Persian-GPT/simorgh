@@ -27,7 +27,9 @@ if ($mem -lt 7000) {
     exit 1
 }
 $free = (Get-PSDrive ((Get-Item $Root).PSDrive.Name)).Free / 1GB
-if ($free -lt 12 -and -not (Test-Path "$Root\venv\Scripts\python.exe")) {
+# what an earlier, unfinished first run already downloaded counts toward the space needed
+$have = (Get-ChildItem "$Root\cache" -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1GB
+if ($free + $have -lt 10 -and -not (Test-Path "$Root\venv\Scripts\python.exe")) {
     Show-Message ("برای بار اول حدود ۱۰ گیگ جای خالی لازمه، ولی الان {0:N0} گیگ خالیه." -f $free) "Warning"
     exit 1
 }
@@ -72,12 +74,20 @@ if (-not (Test-Path $py)) {
     & $uv venv --python 3.12 "$Root\venv"
     if ($LASTEXITCODE) { Show-Message "نصب پایتون نشد. اینترنتت رو چک کن و دوباره امتحان کن." "Error"; exit 1 }
 }
-& $uv pip install --python $py -r "$Root\code\volunteer\requirements.txt"
+# antivirus scanning freshly unpacked files can make a rename fail ("Access is denied"): try again
+for ($try = 1; $try -le 4; $try++) {
+    & $uv pip install --python $py -r "$Root\code\volunteer\requirements.txt"
+    if (-not $LASTEXITCODE) { break }
+    Write-Host "Install step failed (try $try of 4); trying again in 20 seconds..."
+    Start-Sleep 20
+}
 if ($LASTEXITCODE) {
     Remove-Item "$Root\venv" -Recurse -Force -ErrorAction SilentlyContinue
     Show-Message "دانلود کتابخونه‌ها نصفه موند. دوباره روی فایل دوبارکلیک کن تا از نو شروع کنه." "Error"
     exit 1
 }
+# the downloaded packages are already installed: free the few GB their copies take
+Remove-Item "$Root\cache" -Recurse -Force -ErrorAction SilentlyContinue
 
 # 5. Start: the control page opens in the browser
 Write-Host "Starting. The control page opens in your browser (http://127.0.0.1:8090). Keep this window open."

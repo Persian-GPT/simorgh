@@ -81,9 +81,11 @@ class HFHub:
                                                        discussion_type="pull_request", discussion_status="open")]
 
     def pr_files(self, num):
-        """Files of a pull request: {path: size}."""
-        files = self.api.list_repo_tree(INBOX_REPO, repo_type="dataset", revision=f"refs/pr/{num}", recursive=True)
-        return {f.path: getattr(f, "size", 0) for f in files if hasattr(f, "size")}
+        """Files a pull request adds: {path: size}. Its branch also holds main's own files (README, .gitattributes)."""
+        tree = lambda rev: [f for f in self.api.list_repo_tree(INBOX_REPO, repo_type="dataset", revision=rev, recursive=True)  # noqa: E731
+                            if hasattr(f, "size")]
+        base = {f.path for f in tree("main")}
+        return {f.path: f.size for f in tree(f"refs/pr/{num}") if f.path not in base}
 
     def pr_file(self, num, name):
         from huggingface_hub import hf_hub_download

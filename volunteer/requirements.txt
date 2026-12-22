@@ -2,6 +2,6 @@
 torch
 numpy
 pyarrow
-tokenizers
+tokenizers>=0.20,<1   # 1.0 changed the API (no token_to_id)
 requests
 huggingface_hub

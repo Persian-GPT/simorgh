@@ -9,6 +9,7 @@ import random
 import sys
 import threading
 import time
+import uuid
 import webbrowser
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -27,22 +28,26 @@ from model import GPT                      # noqa: E402
 from prepare import normalize              # noqa: E402
 from web_data import why_drop              # noqa: E402
 
-APP_VERSION = 2
+APP_VERSION = 3
 LOCAL_DIR = hub.LOCAL_DIR                  # test mode: model, data and inbox in a folder
 PORT = int(os.environ.get("VOLUNTEER_PORT", 8090))
 SETTINGS = Path(os.environ.get("SIMORGH_SETTINGS", Path.home() / ".simorgh-volunteer.json"))
 ALLOW_CPU = os.environ.get("SIMORGH_ALLOW_CPU") == "1"   # only for testing; CPU training is far too slow
+FORCE_RELAY = os.environ.get("SIMORGH_FORCE_RELAY") == "1" # testing: send through the relay even with an account
 EOT = "<|endoftext|>"
 BATCH, LR = 16, 3e-4
 
 settings = {"name": "", "nights_only": False, "power": 70}
 if SETTINGS.exists():
     settings.update(json.loads(SETTINGS.read_text("utf-8")))
+if not settings.get("id"):   # random id so the hall of fame can count your rounds without any account
+    settings["id"] = uuid.uuid4().hex
+    SETTINGS.write_text(json.dumps(settings, ensure_ascii=False), "utf-8")
 run = {"on": False, "status": "خاموش", "log": [], "rounds": 0, "hours": 0.0, "thread": None, "user": None}
 
 
 def account():
-    """Hugging Face user name of the saved login, or None."""
+    """Hugging Face user name of the saved login, or None (then results go through the relay)."""
     try:
         run["user"] = hub.connect().whoami()
     except Exception:
@@ -105,7 +110,7 @@ def train_round():
         time.sleep(1800)
         return
     if state.get("min_app", 0) > APP_VERSION:
-        log("نسخه‌ی تازه‌ی برنامه اومده؛ لطفاً از گیت‌هاب دوباره بگیرش")
+        log("نسخه‌ی تازه‌ی برنامه اومده؛ پنجره رو ببند و دوباره باز کن تا خودش به‌روز بشه")
         run["on"] = False
         return
     task = make_task(state)
@@ -183,18 +188,24 @@ def train_round():
             "name": settings["name"], "app": APP_VERSION, "gpu": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
             "file": task["file"], "row_groups": task["row_groups"]}
     log("فرستادن نتیجه ...")
-    tag = f"v{task['version']}/{int(time.time())}-{random.randrange(10**6):06d}"
-    num = store.open_pr({f"{tag}.pt": hub.pack(delta), f"{tag}.json": json.dumps(meta, ensure_ascii=False).encode()},
-                        f"result for version {task['version']}")
+    packed = hub.pack(delta)
+    if run["user"] and not FORCE_RELAY:
+        tag = f"v{task['version']}/{int(time.time())}-{random.randrange(10**6):06d}"
+        num = store.open_pr({f"{tag}.pt": packed, f"{tag}.json": json.dumps(meta, ensure_ascii=False).encode()},
+                            f"result for version {task['version']}")
+    else:
+        try:
+            num = hub.relay_submit(packed, meta, settings["id"])
+        except hub.RelayRefused as e:
+            log(f"این دور قبول نشد ({e}); دور بعد")
+            return
     run["rounds"] += 1
     run["hours"] += busy / 3600
     log(f"دور {run['rounds']} فرستاده شد (درخواست شماره‌ی {num}). ممنون!")
 
 
 def worker():
-    if not account():
-        log("اول توکن Hugging Face رو وارد کن (پایین همین صفحه)")
-        run["on"] = False
+    account()
     while run["on"]:
         try:
             if wait_while_paused():
@@ -219,10 +230,10 @@ button{font:inherit;padding:12px 26px;border:0;border-radius:12px;font-weight:bo
 <label><input type="checkbox" id="night"> فقط شب‌ها (۲۲ تا ۸ صبح)</label>
 <label>حداکثر قدرت: <b id="pv"></b>%<input type="range" id="power" min="30" max="100" step="10" style="width:100%"></label>
 <button id="go">شروع</button></div>
-<div class="card"><b>حساب Hugging Face</b><div class="mute" id="acct"></div>
-<div id="tokbox"><p class="mute">نتیجه‌ی کارت با حساب رایگان Hugging Face خودت فرستاده می‌شه. توکن فقط روی همین کامپیوتر ذخیره می‌شه، مثل دستور hf auth login.</p>
+<details class="card"><summary><b>حساب Hugging Face (اختیاری)</b></summary><div class="mute" id="acct"></div>
+<div id="tokbox"><p class="mute">لازم نیست: بدون حساب هم نتیجه‌ها فرستاده می‌شن. اگه حساب داری و می‌خوای نتیجه‌ها با اسم حساب خودت ثبت بشن، توکن رو این‌جا بذار. فقط روی همین کامپیوتر ذخیره می‌شه.</p>
 <label>توکن:<input type="text" id="tok" autocomplete="off" spellcheck="false" placeholder="hf_..."></label>
-<button id="login" style="background:#2b3242;color:#eef">ذخیره</button></div></div>
+<button id="login" style="background:#2b3242;color:#eef">ذخیره</button></div></details>
 <div class="card mute">این برنامه فقط یه تکه از مدل رو آموزش می‌ده و «تغییر وزن‌ها» رو می‌فرسته. به فایل‌های شخصیت دسترسی نداره.
 هر وقت خواستی «توقف» رو بزن یا پنجره رو ببند. برق مصرفی با خودته؛ با قدرت کمتر، مصرف کمتر می‌شه.</div>
 <pre id="log"></pre>
@@ -237,7 +248,7 @@ async function tick(){const s=await (await fetch('/state')).json();
  $('pv').textContent=$('power').value;$('st').textContent=s.status;
  $('nums').textContent=`دورهای فرستاده‌شده: ${s.rounds} · ساعت کارت: ${s.hours.toFixed(2)} · ${s.device}`;
  $('go').textContent=s.on?'توقف':'شروع';$('go').className=s.on?'on':'';$('log').textContent=s.log.join('\\n');
- $('acct').textContent=s.user?('وصل با حساب '+s.user):'هنوز وصل نیست';$('tokbox').hidden=!!s.user}
+ $('acct').textContent=s.user?('وصل با حساب '+s.user):'بدون حساب: نتیجه‌ها از طریق رله‌ی سیمرغ فرستاده می‌شن';$('tokbox').hidden=!!s.user}
 $('login').onclick=async()=>{const r=await (await fetch('/login',{method:'POST',body:JSON.stringify({token:$('tok').value.trim()})})).json();
  $('tok').value='';$('acct').textContent=r.user?('وصل با حساب '+r.user):'توکن درست نبود';tick()};
 tick();setInterval(tick,3000);

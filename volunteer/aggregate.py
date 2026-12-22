@@ -240,9 +240,11 @@ class Owner:
                     pending["sum"][k].add_(delta[k], alpha=w)
                 pending["weight"] += w
                 author = pr["author"]
+                if author in hub.RELAY_ACCOUNTS and re.fullmatch(r"[0-9a-f]{32}", str(meta.get("volunteer", ""))):
+                    author = "anon-" + meta["volunteer"][:12]   # no-account volunteer, counted by its random id
                 hours = max(0.0, min(float(meta.get("gpu_seconds", 0)), 6 * 3600)) / 3600
                 c = self.state["contributors"].setdefault(author, {"name": author, "hours": 0.0, "rounds": 0})
-                c.update(name=clean_name(meta.get("name"), author), hours=c["hours"] + hours, rounds=c["rounds"] + 1)
+                c.update(name=clean_name(meta.get("name"), "داوطلب" if author.startswith("anon-") else author), hours=c["hours"] + hours, rounds=c["rounds"] + 1)
                 self.state["tokens"] += int(min(meta.get("tokens", 0), 10**9))
                 self.state["gpu_hours"] += hours
                 self.private["seen"][author] = time.time()

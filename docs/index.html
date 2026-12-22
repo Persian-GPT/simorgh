@@ -334,13 +334,14 @@
     <div class="head rv"><div class="eyebrow" data-t="eHelp">۰۳ · مشارکت</div><h2 data-t="sHelp">چطوری کمک کنم؟</h2></div>
     <div class="grid">
       <div class="card rv" style="--d:0"><div class="ico"><svg><use href="#i-chip"/></svg></div><h3 data-t="minHw">حداقل سخت‌افزار</h3>
-        <ul data-t="hwList"><li>کارت NVIDIA با ۸ گیگ حافظه یا بیشتر</li><li>۱۶ گیگ رم</li><li>۲۰ گیگ فضای خالی</li><li>اینترنت پایدار</li></ul></div>
+        <ul data-t="hwList"><li>کارت NVIDIA با ۸ گیگ حافظه یا بیشتر</li><li>۱۶ گیگ رم</li><li>۱۲ گیگ فضای خالی</li><li>اینترنت پایدار</li><li>بدون حساب، توکن یا نصب پایتون</li></ul></div>
       <div class="card rv" style="--d:1"><div class="ico"><svg><use href="#i-win"/></svg></div><h3 data-t="win">ویندوز</h3>
-        <ol class="steps" data-t="winSteps"><li>برنامه رو از GitHub دانلود کن</li><li>اجراش کن و حالت کار رو انتخاب کن</li><li>«شروع» رو بزن؛ همین!</li></ol></div>
+        <ol class="steps" data-t="winSteps"><li>فایل <a href="Simorgh-Volunteer.bat" download>Simorgh-Volunteer.bat</a> رو دانلود کن</li><li>روش دوبارکلیک کن؛ بار اول خودش چند گیگ لازمه‌ها رو می‌گیره</li><li>توی صفحه‌ای که باز می‌شه «شروع» رو بزن؛ همین!</li></ol></div>
       <div class="card rv" style="--d:2"><div class="ico"><svg><use href="#i-term"/></svg></div><h3 data-t="linux">لینوکس</h3>
-        <ol class="steps" data-t="linuxSteps"><li>مخزن رو از GitHub بگیر</li><li>دستور نصب README رو اجرا کن</li><li>برنامه رو اجرا کن</li></ol></div>
+        <ol class="steps" data-t="linuxSteps"><li>مخزن رو از GitHub بگیر</li><li><code>bash volunteer/start_linux.sh</code> رو اجرا کن</li><li>توی صفحه‌ای که باز می‌شه «شروع» رو بزن</li></ol></div>
     </div>
-    <p class="note" data-t="soon">برنامه‌ی داوطلب هنوز باز نشده؛ به‌زودی لینکش این‌جا میاد. تا اون موقع می‌تونی <a href="https://github.com/Persian-GPT/simorgh/blob/main/volunteer/README.md" target="_blank" rel="noopener">راهنمای برنامه</a> رو بخونی.</p>
+    <div class="ctas" style="justify-content:center;margin-top:22px"><a class="btn main" href="Simorgh-Volunteer.bat" download data-t="dlVol">دانلود برنامه‌ی داوطلب (ویندوز)</a></div>
+    <p class="note" data-t="soon">اگه ویندوز گفت «Windows protected your PC»، «More info» و بعد «Run anyway» رو بزن. همه‌چی توی پوشه‌ی <code>SimorghVolunteer</code> ریخته می‌شه و برای پاک کردن کامل، همون پوشه رو پاک کن. <a href="https://github.com/Persian-GPT/simorgh/blob/main/volunteer/README.md" target="_blank" rel="noopener">راهنمای کامل</a></p>
   </section>
 
   <section id="safe">
@@ -350,8 +351,8 @@
       <div class="rv" style="--d:1"><svg><use href="#i-piece"/></svg><p data-t="s1">برنامه فقط تکه‌ای از مدل رو آموزش می‌ده و نتیجه رو می‌فرسته؛ کار دیگه‌ای نمی‌کنه.</p></div>
       <div class="rv" style="--d:2"><svg><use href="#i-down"/></svg><p data-t="s7">فقط دو چیز دانلود می‌کنه: مدل مشترک و متن‌های عمومی فارسی <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2" target="_blank" rel="noopener">FineWeb-2</a>.</p></div>
       <div class="rv" style="--d:3"><svg><use href="#i-lock"/></svg><p data-t="s2">به فایل‌های شخصیت هیچ دسترسی‌ای نداره.</p></div>
-      <div class="rv" style="--d:4"><svg><use href="#i-eye"/></svg><p data-t="s8">چیزی که فرستاده می‌شه: تغییرات مدل، اسمی که خودت می‌نویسی، مدل کارت گرافیکت و مدت کار. همه‌ی فرستاده‌ها عمومی‌ان و هر کسی می‌تونه ببینه‌شون: <a href="https://huggingface.co/datasets/simorgh-lm/simorgh-inbox/discussions" target="_blank" rel="noopener">صندوق نتیجه‌ها</a></p></div>
-      <div class="rv" style="--d:5"><svg><use href="#i-lock"/></svg><p data-t="s9">توکن Hugging Face فقط اجازه‌ی فرستادن پیشنهاد (PR) داره و نمی‌تونه چیزی از حسابت پاک یا عوض کنه. فقط روی کامپیوتر خودت ذخیره می‌شه و هر وقت خواستی از <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">این صفحه</a> پاکش می‌کنی.</p></div>
+      <div class="rv" style="--d:4"><svg><use href="#i-eye"/></svg><p data-t="s8">چیزی که فرستاده می‌شه: تغییرات مدل، اسمی که خودت می‌نویسی، مدل کارت گرافیکت، مدت کار و یه شناسه‌ی تصادفی برای شمردن دورهات. همه‌ی فرستاده‌ها عمومی‌ان و هر کسی می‌تونه ببینه‌شون: <a href="https://huggingface.co/datasets/simorgh-lm/simorgh-inbox/discussions" target="_blank" rel="noopener">صندوق نتیجه‌ها</a></p></div>
+      <div class="rv" style="--d:5"><svg><use href="#i-lock"/></svg><p data-t="s9">حساب لازم نیست؛ نتیجه‌ها از <a href="https://github.com/Persian-GPT/simorgh/blob/main/relay/app.py" target="_blank" rel="noopener">رله‌ی سیمرغ</a> فرستاده می‌شن. اگه خواستی با حساب Hugging Face خودت بفرستی، توکنش فقط اجازه‌ی فرستادن پیشنهاد (PR) داره و نمی‌تونه چیزی از حسابت پاک یا عوض کنه. فقط روی کامپیوتر خودت ذخیره می‌شه و هر وقت خواستی از <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">این صفحه</a> پاکش می‌کنی.</p></div>
       <div class="rv" style="--d:6"><svg><use href="#i-chip"/></svg><p data-t="s10">هر نتیجه قبل از اضافه شدن به مدل چک می‌شه و نتیجه‌ی خراب یا عجیب رد می‌شه: <a href="https://github.com/Persian-GPT/simorgh/blob/main/volunteer/aggregate.py" target="_blank" rel="noopener">کد بررسی</a>. مدل مشترک و آمار هم عمومیه: <a href="https://huggingface.co/simorgh-lm/simorgh-volunteer" target="_blank" rel="noopener">مدل داوطلبی</a></p></div>
       <div class="rv" style="--d:7"><svg><use href="#i-stop"/></svg><p data-t="s4">هر وقت خواستی با یه کلیک می‌بندیش.</p></div>
       <div class="rv" style="--d:8"><svg><use href="#i-moon"/></svg><p data-t="s5">حالت «فقط شب‌ها» (۲۲ تا ۸ صبح) داره.</p></div>
@@ -431,17 +432,18 @@ const EN = {
   online:"people online now", hours:"GPU hours donated", pct:"training progress",
   noStatus:"Live stats will appear here once group training starts.",
   eHelp:"03 · CONTRIBUTE", sHelp:"How can I help?", minHw:"Minimum hardware",
-  hwList:"<li>NVIDIA GPU with 8 GB or more</li><li>16 GB RAM</li><li>20 GB free disk</li><li>Stable internet</li>",
-  win:"Windows", winSteps:"<li>Download the app from GitHub</li><li>Run it and pick a work mode</li><li>Press Start. Done!</li>",
-  linux:"Linux", linuxSteps:"<li>Clone the repo from GitHub</li><li>Run the README install command</li><li>Start the app</li>",
-  soon:"The volunteer app isn't open yet; its link will appear here soon. Meanwhile you can read <a href=\"https://github.com/Persian-GPT/simorgh/blob/main/volunteer/README.md\" target=\"_blank\" rel=\"noopener\">the app guide</a>.",
+  hwList:"<li>NVIDIA GPU with 8 GB or more</li><li>16 GB RAM</li><li>12 GB free disk</li><li>Stable internet</li><li>No account, token or Python install</li>",
+  win:"Windows", winSteps:"<li>Download <a href=\"Simorgh-Volunteer.bat\" download>Simorgh-Volunteer.bat</a></li><li>Double-click it; the first time it fetches a few GB it needs</li><li>Press Start on the page that opens. Done!</li>",
+  linux:"Linux", linuxSteps:"<li>Clone the repo from GitHub</li><li>Run <code>bash volunteer/start_linux.sh</code></li><li>Press Start on the page that opens</li>",
+  dlVol:"Download the volunteer app (Windows)",
+  soon:"If Windows says \"Windows protected your PC\", click \"More info\", then \"Run anyway\". Everything goes into a <code>SimorghVolunteer</code> folder; delete it to remove everything. <a href=\"https://github.com/Persian-GPT/simorgh/blob/main/volunteer/README.md\" target=\"_blank\" rel=\"noopener\">Full guide</a>",
   eSafe:"04 · PEACE OF MIND", sSafe:"Safety and transparency",
   s1:"The app only trains a piece of the model and sends the result; nothing else.",
   s2:"It has no access to your personal files.",
   s3:"Its code is fully open for anyone to read: <a href=\"https://github.com/Persian-GPT/simorgh/tree/main/volunteer\" target=\"_blank\" rel=\"noopener\">volunteer app code on GitHub</a> · <a href=\"https://github.com/Persian-GPT/simorgh/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT license</a>",
   s7:"It downloads only two things: the shared model and public Persian text from <a href=\"https://huggingface.co/datasets/HuggingFaceFW/fineweb-2\" target=\"_blank\" rel=\"noopener\">FineWeb-2</a>.",
-  s8:"What it sends: the model changes, the name you type, your GPU model and how long it worked. Everything sent is public for anyone to see: <a href=\"https://huggingface.co/datasets/simorgh-lm/simorgh-inbox/discussions\" target=\"_blank\" rel=\"noopener\">results inbox</a>",
-  s9:"The Hugging Face token can only open suggestions (PRs); it can't delete or change anything in your account. It is stored only on your computer, and you can revoke it any time on <a href=\"https://huggingface.co/settings/tokens\" target=\"_blank\" rel=\"noopener\">this page</a>.",
+  s8:"What it sends: the model changes, the name you type, your GPU model, how long it worked and a random id to count your rounds. Everything sent is public for anyone to see: <a href=\"https://huggingface.co/datasets/simorgh-lm/simorgh-inbox/discussions\" target=\"_blank\" rel=\"noopener\">results inbox</a>",
+  s9:"No account needed: results go through the <a href=\"https://github.com/Persian-GPT/simorgh/blob/main/relay/app.py\" target=\"_blank\" rel=\"noopener\">Simorgh relay</a>. If you choose to send from your own Hugging Face account, its token can only open suggestions (PRs); it can't delete or change anything in your account. It is stored only on your computer, and you can revoke it any time on <a href=\"https://huggingface.co/settings/tokens\" target=\"_blank\" rel=\"noopener\">this page</a>.",
   s10:"Every result is checked before it joins the model; broken or odd results are rejected: <a href=\"https://github.com/Persian-GPT/simorgh/blob/main/volunteer/aggregate.py\" target=\"_blank\" rel=\"noopener\">checking code</a>. The shared model and stats are public too: <a href=\"https://huggingface.co/simorgh-lm/simorgh-volunteer\" target=\"_blank\" rel=\"noopener\">volunteer model</a>",
   s4:"Close it any time with one click.", s5:"It has a \"nights only\" mode (10 pm to 8 am).",
   s6:"You set its power yourself (70% by default), since you pay for the electricity.",

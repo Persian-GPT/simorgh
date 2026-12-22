@@ -15,3 +15,7 @@ distributed/tmp/
 posts.md
 
 support/admin.json
+.volunteer-home/
+.uv/
+.uv-cache/
+.uv-python/

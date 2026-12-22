@@ -1,7 +1,9 @@
 """Where volunteer training meets: no server of our own.
 
 - The model repo on Hugging Face holds the current global model (global.pt) and state.json.
-- A volunteer sends its result as a pull request to the inbox dataset repo (their own free HF account).
+- A volunteer sends its result as a pull request to the inbox dataset repo: with their own free HF
+  account if they saved a token, otherwise through the relay Space (relay/app.py), which opens the
+  same kind of pull request for them.
 - The project owner's aggregate.py reads those pull requests, merges good results into a new
   global model, closes the pull requests and publishes the next version.
 
@@ -157,3 +159,36 @@ class LocalHub:
 
 def connect(token=None):
     return LocalHub(token) if LOCAL_DIR else HFHub(token)
+
+
+# ---------- relay: for volunteers without a Hugging Face account ----------
+RELAY_URL = os.environ.get("SIMORGH_RELAY_URL", "https://simorgh-lm-simorgh-relay.hf.space")
+# results that came through the relay carry the relay owner's account as PR author
+RELAY_ACCOUNTS = set(os.environ.get("SIMORGH_RELAY_ACCOUNTS", "Persian-GPT").split(","))
+
+
+class RelayRefused(Exception):
+    """The relay said no for a reason that retrying won't fix (old version, bad file)."""
+
+
+def relay_submit(delta_bytes, meta, volunteer_id, tries=8):
+    """Send one result through the relay; returns the pull request number.
+    Retries while the relay wakes up (a sleeping Space needs a minute or two) or the network is down."""
+    import requests
+    for attempt in range(tries):
+        try:
+            r = requests.post(f"{RELAY_URL}/submit", timeout=(30, 900),
+                              data={"meta": json.dumps(meta, ensure_ascii=False), "volunteer": volunteer_id},
+                              files={"delta": ("delta.pt", delta_bytes, "application/octet-stream")})
+            if r.ok:
+                return r.json()["pr"]
+            if r.status_code in (400, 409, 413):
+                try:
+                    detail = str(r.json().get("detail"))
+                except ValueError:
+                    detail = r.text
+                raise RelayRefused(detail[:200])
+        except (requests.ConnectionError, requests.Timeout):
+            pass
+        time.sleep(min(60 * (attempt + 1), 300))
+    raise RuntimeError("relay not reachable")

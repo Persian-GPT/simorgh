@@ -18,6 +18,7 @@ Optional: VAL_BIN=<uint16 token file> checks that each result does not make the 
 import json
 import os
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -167,7 +168,7 @@ class Owner:
         if time.time() - self.private.get("synced_at", 0) < FOLLOW_EVERY:
             return
         copy = WORK / "follow.pt"
-        copy.write_bytes(p.read_bytes())
+        shutil.copyfile(p, copy)
         self.private["follow_mtime"] = p.stat().st_mtime
         self.save_private()
         self.sync(copy)
@@ -217,6 +218,8 @@ class Owner:
         if not self.state:
             sys.exit("Not started yet: run init first.")
         prs = [p for p in self.store.open_prs() if p["num"] not in self.private["done"]]
+        if not prs and not (WORK / "pending.pt").exists():
+            return   # nothing to do: don't load the model (saves RAM next to a training run)
         ckpt, momentum, pending = self.load_model()
         val = self.val_batch(ckpt) if prs else None
         expected = sum(v.numel() for v in ckpt["model"].values()) * 1.2 + 10**6

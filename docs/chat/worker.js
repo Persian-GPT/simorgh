@@ -24,7 +24,10 @@ async function download(url) {
   const bytes = new Uint8Array(done);
   let at = 0;
   for (const p of parts) { bytes.set(p, at); at += p.length; }
-  if (cache) cache.put(url, new Response(bytes.slice())).catch(() => {});
+  if (cache) {
+    for (const old of await cache.keys()) if (old.url !== url) cache.delete(old);  // a newer model replaces the old one
+    cache.put(url, new Response(bytes.slice())).catch(() => {});
+  }
   return bytes.buffer;
 }
 

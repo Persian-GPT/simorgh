@@ -234,8 +234,18 @@ export function buildIds(lines, tok, room) {
   return [EOT, ...ids.slice(-(room - 1))];
 }
 
-export function pickNext(logits, temperature, topK, recent, penalty, random = Math.random) {
+// Tokens that would repeat an n-token piece already in the answer (stops loops like "a b c a b c").
+export function bannedByNgram(ids, n) {
+  const banned = new Set();
+  if (n <= 0 || ids.length < n) return banned;
+  const tail = ids.slice(ids.length - n + 1).join(",");
+  for (let i = 0; i + n - 1 < ids.length; i++) if (ids.slice(i, i + n - 1).join(",") === tail) banned.add(ids[i + n - 1]);
+  return banned;
+}
+
+export function pickNext(logits, temperature, topK, recent, penalty, random = Math.random, banned = new Set()) {
   logits = Float32Array.from(logits);
+  for (const t of banned) logits[t] = -Infinity;
   if (penalty !== 1) for (const t of new Set(recent)) logits[t] = logits[t] > 0 ? logits[t] / penalty : logits[t] * penalty;
   if (temperature <= 0) return logits.indexOf(Math.max(...logits));
   const order = Array.from(logits.keys()).sort((a, b) => logits[b] - logits[a]);
@@ -248,14 +258,14 @@ export function pickNext(logits, temperature, topK, recent, penalty, random = Ma
 }
 
 // Yields pieces of the answer as words finish (like generate.py).
-export async function* reply(model, tok, lines, { temperature = 0.5, topK = 40, maxTokens = 120, penalty = 1.15 } = {}) {
+export async function* reply(model, tok, lines, { temperature = 0.5, topK = 40, maxTokens = 120, penalty = 1.15, noRepeat = 4 } = {}) {
   const ids = buildIds(lines, tok, model.block - maxTokens);
   model.reset();
   let logits = model.forward(ids);
   const fresh = [];
   let shown = 0;
   for (let n = 0; n < maxTokens; n++) {
-    const next = pickNext(logits, temperature, topK, fresh.slice(-64), penalty);
+    const next = pickNext(logits, temperature, topK, fresh.slice(-64), penalty, Math.random, bannedByNgram(fresh, noRepeat));
     if (next === EOT) break;
     fresh.push(next);
     const text = tok.decode(fresh), end = Math.max(text.lastIndexOf(" "), text.lastIndexOf("\n"));

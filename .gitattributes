@@ -1,0 +1,2 @@
+# keep Windows line endings in batch files exactly as written (served raw to volunteers)
+*.bat -text

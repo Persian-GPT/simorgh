@@ -162,7 +162,7 @@ def connect(token=None):
 
 
 # ---------- relay: for volunteers without a Hugging Face account ----------
-RELAY_URL = os.environ.get("SIMORGH_RELAY_URL", "https://simorgh-lm-simorgh-relay.hf.space")
+RELAY_URL = os.environ.get("SIMORGH_RELAY_URL", "https://simorgh-relay.onrender.com")
 # results that came through the relay carry the relay owner's account as PR author
 RELAY_ACCOUNTS = set(os.environ.get("SIMORGH_RELAY_ACCOUNTS", "Persian-GPT").split(","))
 
@@ -177,7 +177,7 @@ def relay_submit(delta_bytes, meta, volunteer_id, tries=8):
     import requests
     for attempt in range(tries):
         try:
-            r = requests.post(f"{RELAY_URL}/submit", timeout=(30, 900),
+            r = requests.post(f"{RELAY_URL}/submit", timeout=(300, 900),  # the free relay can take a minute to wake; big writes are slow
                               data={"meta": json.dumps(meta, ensure_ascii=False), "volunteer": volunteer_id},
                               files={"delta": ("delta.pt", delta_bytes, "application/octet-stream")})
             if r.ok:

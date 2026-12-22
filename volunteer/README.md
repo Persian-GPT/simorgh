@@ -20,7 +20,7 @@
 بار اول خودش پایتون و PyTorch رو (چند گیگ) توی پوشه‌ی `SimorghVolunteer` توی پوشه‌ی کاربریت دانلود می‌کنه. هر بار هم که باز می‌شه، آخرین نسخه‌ی کد رو از همین‌جا می‌گیره. بعدش یه صفحه توی مرورگرت باز می‌شه (`http://127.0.0.1:8090`) که ازش شروع و توقف رو کنترل می‌کنی. برای پاک کردن کامل، پوشه‌ی `SimorghVolunteer` رو پاک کن.
 
 ### حساب Hugging Face (اختیاری)
-بدون حساب، نتیجه‌ها از طریق [رله‌ی سیمرغ](https://huggingface.co/spaces/simorgh-lm/simorgh-relay) فرستاده می‌شن ([کدش](../relay/app.py)) و توی جدول افتخار با اسمی که خودت می‌نویسی (یا «داوطلب») ثبت می‌شی. اگه می‌خوای نتیجه‌ها با حساب خودت فرستاده بشن:
+بدون حساب، نتیجه‌ها از طریق [رله‌ی سیمرغ](https://simorgh-relay.onrender.com) فرستاده می‌شن ([کدش](../relay/app.py)) و توی جدول افتخار با اسمی که خودت می‌نویسی (یا «داوطلب») ثبت می‌شی. اگه می‌خوای نتیجه‌ها با حساب خودت فرستاده بشن:
 1. [این لینک](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&globalPermissions=discussion.write) رو باز کن (یه توکن با کمترین دسترسی: فقط باز کردن بحث و درخواست ادغام).
 2. یه اسم بهش بده، مثلاً `simorgh`، و «Create token» رو بزن.
 3. توکن رو توی صفحه‌ی برنامه، بخش «حساب Hugging Face (اختیاری)»، بچسبون و «ذخیره» رو بزن.
@@ -46,7 +46,7 @@ This app lets your GPU help train an open Persian language model. Everything is 
 
 **Run:** Windows: download [Simorgh-Volunteer.bat](https://persian-gpt.github.io/simorgh/Simorgh-Volunteer.bat) and double-click it (if Windows says "Windows protected your PC", click "More info", then "Run anyway"). Linux: `bash volunteer/start_linux.sh`. The first run downloads Python and PyTorch into `%USERPROFILE%\SimorghVolunteer`; every start fetches the latest code. A control page opens at `http://127.0.0.1:8090`. Delete that folder to remove everything.
 
-**Account (optional):** without one, results go through the [Simorgh relay](https://huggingface.co/spaces/simorgh-lm/simorgh-relay) ([code](../relay/app.py)), which opens the same public pull request for you. To send them from your own account, create a minimal token with [this link](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&globalPermissions=discussion.write) and paste it into the app's page.
+**Account (optional):** without one, results go through the [Simorgh relay](https://simorgh-relay.onrender.com) ([code](../relay/app.py)), which opens the same public pull request for you. To send them from your own account, create a minimal token with [this link](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&globalPermissions=discussion.write) and paste it into the app's page.
 
 **Settings:** name for the hall of fame (optional), nights only (22:00–08:00), max power (rests between steps to save electricity and heat).
 

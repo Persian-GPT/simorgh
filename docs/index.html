@@ -4,192 +4,299 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سیمرغ · مدل زبانی فارسی مردمی</title>
+<meta name="description" content="مدل زبانی فارسی که از صفر ساخته شده و با کارت گرافیک مردم بزرگ می‌شه. رایگان و بازمتن.">
+<meta name="theme-color" content="#09090b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
   :root{
-    --bg:#07080c;--bg2:#0d1017;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);
-    --ink:#f2f4f8;--mute:#98a1b3;--a1:#34d399;--a2:#60a5fa;--a3:#a78bfa;
-    --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+    --bg:#09090b;--bg2:#0f0f12;--card:rgba(255,255,255,.025);--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);
+    --ink:#f3efe7;--mute:#9b968d;--dim:#625e58;--gold:#e3b464;--gold2:#f6d79b;--ember:#d9723c;
+    --grad:linear-gradient(110deg,var(--gold2),var(--gold) 45%,var(--ember));
+    --ease:cubic-bezier(.2,.8,.2,1);
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.95;overflow-x:hidden}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:auto;padding:0 24px}
+  ::selection{background:rgba(227,180,100,.3)}
+  .wrap{max-width:1120px;margin:auto;padding:0 clamp(18px,4vw,32px)}
 
-  /* background glow + grid */
-  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:
-      radial-gradient(600px 400px at 80% -5%,rgba(96,165,250,.18),transparent 70%),
-      radial-gradient(500px 380px at 10% 10%,rgba(52,211,153,.14),transparent 70%),
-      radial-gradient(700px 500px at 50% 110%,rgba(167,139,250,.12),transparent 70%)}
-  .bg::after{content:"";position:absolute;inset:0;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%);opacity:.5}
+  .grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .aura{position:fixed;inset:-25%;z-index:-1;pointer-events:none;filter:blur(70px);opacity:.6;
+    background:radial-gradient(35% 30% at 25% 15%,rgba(227,180,100,.13),transparent 70%),radial-gradient(30% 28% at 80% 75%,rgba(217,114,60,.09),transparent 70%);
+    animation:drift 30s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate3d(5%,-4%,0) rotate(-6deg)}}
+  #prog{position:fixed;top:0;inset-inline:0;height:2px;z-index:60;background:var(--grad);transform-origin:right;transform:scaleX(0)}
+  [dir=ltr] #prog{transform-origin:left}
 
-  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,8,12,.6);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800}
-  .logo i{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-style:normal;color:#06110c;font-size:15px}
-  .links{display:flex;align-items:center;gap:22px}
-  .links a{color:var(--mute);text-decoration:none;font-size:14px;transition:.2s}
-  .links a:hover{color:var(--ink)}
-  .lang{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-size:13px}
-  @media(max-width:720px){.links a{display:none}}
+  /* nav */
+  nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px) saturate(1.3);background:rgba(9,9,11,.55);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none}
+  .logo svg{width:28px;height:28px}
+  .links{display:flex;align-items:center;gap:26px}
+  .links a{color:var(--mute);text-decoration:none;font-size:14px;transition:color .2s;position:relative}
+  .links a::after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s var(--ease)}
+  .links a:hover{color:var(--ink)}.links a:hover::after{transform:scaleX(1)}
+  .lang{background:none;border:1px solid var(--line2);color:var(--mute);border-radius:999px;padding:4px 14px;cursor:pointer;font:inherit;font-size:12.5px;transition:.2s}
+  .lang:hover{color:var(--ink);border-color:var(--gold)}
+  .navcta{padding:7px 16px;border-radius:10px;background:var(--ink);color:#111!important;font-weight:700;font-size:13.5px!important}
+  .navcta::after{display:none}
+  @media(max-width:760px){.links a:not(.navcta){display:none}}
 
-  header{padding:110px 0 90px;text-align:center}
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font-size:13px;margin-bottom:26px}
-  .pill b{width:8px;height:8px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-  h1{font-size:clamp(32px,6vw,62px);line-height:1.45;margin:0 auto 22px;font-weight:900;max-width:900px;letter-spacing:-.5px}
-  h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--mute);font-size:clamp(15px,2vw,18px);max-width:640px;margin:0 auto 38px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;text-decoration:none;font-weight:700;margin:6px;transition:.25s}
-  .btn.main{background:var(--grad);color:#06110c;box-shadow:0 10px 40px -10px rgba(96,165,250,.6)}
-  .btn.main:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(96,165,250,.8)}
-  .btn.alt{border:1px solid var(--line);background:var(--card)}
-  .btn.alt:hover{border-color:rgba(255,255,255,.25)}
+  /* hero */
+  .hero{min-height:calc(100vh - 66px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;padding:40px 0 60px;position:relative}
+  .hero-copy{position:relative;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 16px;border:1px solid var(--line2);border-radius:999px;color:var(--mute);font-size:12.5px;margin-bottom:28px;animation:fadeUp 1s .1s var(--ease) both}
+  .pill b{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2.4s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-size:clamp(34px,4.7vw,62px);line-height:1.38;margin:0 0 24px;font-weight:900;letter-spacing:-1px}
+  .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(10px);animation:wordIn 1s var(--ease) forwards;animation-delay:calc(var(--i) * 70ms + .2s)}
+  @keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+  .hl .w{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+  .sub{color:var(--mute);font-size:clamp(15px,1.7vw,18px);max-width:520px;margin:0 0 36px;animation:fadeUp 1s .9s var(--ease) both}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp 1s 1.05s var(--ease) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;text-decoration:none;font-weight:700;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;overflow:hidden}
+  .btn.main{background:var(--grad);color:#1a1206;box-shadow:0 14px 44px -14px rgba(227,180,100,.6)}
+  .btn.main::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(130%);animation:shine 4s ease-in-out infinite}
+  @keyframes shine{55%,100%{transform:translateX(-130%)}}
+  .btn.alt{border:1px solid var(--line2);color:var(--ink)}
+  .btn.alt:hover{border-color:var(--gold)}
+  .btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+  .btn:hover svg{transform:translateX(-4px)}
+  [dir=ltr] .btn svg{transform:scaleX(-1)}[dir=ltr] .btn:hover svg{transform:scaleX(-1) translateX(-4px)}
+  .facts{display:flex;gap:34px;margin-top:52px;animation:fadeUp 1s 1.2s var(--ease) both}
+  .facts div{border-inline-start:1px solid var(--line2);padding-inline-start:16px}
+  .facts b{display:block;font-size:26px;font-weight:800;line-height:1.4}
+  .facts span{color:var(--dim);font-size:12.5px}
+  .hero-art{position:relative;height:min(560px,70vh)}
+  #bird{position:absolute;inset:-10% -15%;width:130%;height:120%}
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;min-height:auto;padding-top:10px}
+    .hero-art{order:-1;height:320px;margin:0 -20px}
+    #bird{inset:0;width:100%;height:100%}
+    .facts{gap:20px}.facts b{font-size:21px}
+  }
 
-  section{padding:80px 0}
-  .head{text-align:center;margin-bottom:44px}
-  .eyebrow{color:var(--a1);font-size:13px;font-weight:700;letter-spacing:1px}
-  h2{font-size:clamp(24px,3.5vw,36px);margin:6px 0 0;font-weight:800}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.25s;position:relative;overflow:hidden}
-  .card:hover{border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
-  .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:rgba(96,165,250,.12);font-size:22px}
+  /* marquee */
+  .marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap;direction:ltr}
+  .marquee div{display:inline-flex;gap:0;animation:slide 38s linear infinite}
+  .marquee span{font-size:clamp(28px,4.5vw,54px);font-weight:900;padding:0 .4em;color:transparent;-webkit-text-stroke:1px rgba(243,239,231,.22);direction:rtl}
+  .marquee span:nth-child(4n+2){color:var(--gold);-webkit-text-stroke:0;opacity:.9}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* sections */
+  section{padding:110px 0}
+  .head{margin-bottom:54px;max-width:640px}
+  .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:1.5px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+  h2{font-size:clamp(28px,4vw,46px);margin:10px 0 0;font-weight:900;letter-spacing:-.6px;line-height:1.45}
+  .lead{color:var(--mute);font-size:16.5px;margin:14px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:border-color .3s,transform .4s var(--ease);overflow:hidden;isolation:isolate}
+  .card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(227,180,100,.11),transparent 60%);opacity:0;transition:opacity .35s}
+  .card:hover{border-color:rgba(227,180,100,.3)}.card:hover::before{opacity:1}
+  .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;border:1px solid var(--line2);color:var(--gold)}
+  .ico svg{width:20px;height:20px}
   .card h3{margin:0 0 8px;font-size:18px}
   .card p,.card li{color:var(--mute);font-size:15px}
-  .card ul,.card ol{padding-inline-start:20px;margin:0}
+  .card ul,.card ol{padding-inline-start:18px;margin:0}
+  .card li::marker{color:var(--dim)}
 
-  .stat .num{font-size:44px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.3}
+  /* demo */
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .window{border:1px solid var(--line2);border-radius:22px;background:linear-gradient(180deg,#121215,#0c0c0e);padding:18px;box-shadow:0 40px 120px -40px rgba(227,180,100,.25);transform:perspective(1200px) rotateY(-8deg) rotateX(4deg);transition:transform .8s var(--ease)}
+  .window:hover{transform:none}
+  [dir=ltr] .window{transform:perspective(1200px) rotateY(8deg) rotateX(4deg)}
+  .bar3{display:flex;gap:6px;margin-bottom:18px}.bar3 i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+  .bubble{border-radius:16px;padding:10px 16px;margin-bottom:12px;font-size:14.5px;max-width:85%}
+  .bubble.u{background:#1c1b19;border:1px solid var(--line);margin-inline-start:auto;width:fit-content}
+  .bubble.b{color:var(--mute);display:flex;gap:10px;align-items:center}
+  .bubble.b svg{width:22px;height:22px;flex:none}
+  .dots i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--gold);animation:dot 1.2s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{40%{transform:translateY(-5px);opacity:1}0%,80%,100%{opacity:.3}}
+  .feat{list-style:none;padding:0;margin:26px 0 34px}
+  .feat li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+  .feat li b{color:var(--ink);font-weight:600}
+  .feat svg{width:18px;height:18px;flex:none;margin-top:6px;color:var(--gold)}
+  @media(max-width:900px){.demo{grid-template-columns:1fr}.window{transform:none}}
+
+  /* scrollytelling */
+  .scrolly{height:420vh;position:relative;padding:0}
+  .sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+  #buildNet{position:absolute;inset:0;width:100%;height:100%}
+  .say{position:relative;text-align:center;pointer-events:none;max-width:820px;width:100%;height:240px;padding:0 20px}
+  .say div{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(30px);filter:blur(8px);transition:.8s var(--ease);font-size:clamp(28px,4.8vw,56px);font-weight:900;line-height:1.45;text-shadow:0 2px 30px #000}
+  .say div.on{opacity:1;transform:none;filter:none}
+  .say div small{display:block;font-size:.34em;font-weight:400;color:#cfc8bb;margin-top:12px}
+  .stepdots{position:absolute;bottom:44px;display:flex;gap:8px}
+  .stepdots b{width:6px;height:6px;border-radius:9px;background:var(--line2);transition:.4s var(--ease)}
+  .stepdots b.on{background:var(--gold);width:28px}
+
+  /* free */
+  .free{padding:150px 0;text-align:center}
+  .free h2{font-size:clamp(40px,8.5vw,112px);line-height:1.25;margin:0;
+    background:var(--grad) no-repeat,linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09));
+    background-size:var(--fill,0%) 100%,100% 100%;background-position:right;-webkit-background-clip:text;background-clip:text;color:transparent}
+  [dir=ltr] .free h2{background-position:left}
+  .free p{color:var(--mute);font-size:clamp(16px,2vw,20px);max-width:700px;margin:28px auto 0}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+  .chips span{padding:8px 20px;border-radius:999px;border:1px solid var(--line2);font-size:14px;color:var(--ink)}
+
+  /* stats */
+  .stat .num{font-size:48px;font-weight:900;line-height:1.3;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .stat .lbl{color:var(--mute);font-size:14px}
-  .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:14px}
-  .bar i{display:block;height:100%;background:var(--grad);width:0;transition:width 1s}
-  .note{text-align:center;color:var(--mute);font-size:14px;margin-top:22px}
+  .meter{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:16px}
+  .meter i{display:block;height:100%;background:var(--grad);width:0;transition:width 1.2s var(--ease)}
+  .note{color:var(--dim);font-size:14px;margin-top:22px}
 
-  .steps{counter-reset:s}
-  .steps li{list-style:none;position:relative;padding-inline-start:38px;margin-bottom:12px}
-  .steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:8px;background:var(--grad);color:#06110c;font-weight:800;font-size:13px;display:grid;place-items:center}
-  .steps{padding:0!important}
+  .steps{counter-reset:s;padding:0!important}
+  .steps li{list-style:none;position:relative;padding-inline-start:36px;margin-bottom:10px}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:3px;width:24px;height:24px;border-radius:7px;border:1px solid rgba(227,180,100,.45);color:var(--gold);font-weight:700;font-size:12px;display:grid;place-items:center}
 
-  .safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-  .safe div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-  .safe span{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(52,211,153,.12);display:grid;place-items:center}
+  .safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0;border-top:1px solid var(--line)}
+  .safe div{display:flex;gap:18px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);transition:padding .35s var(--ease),background .35s}
+  .safe div:hover{background:linear-gradient(90deg,transparent,rgba(227,180,100,.05));padding-inline-start:14px}
+  .safe svg{width:20px;height:20px;flex:none;color:var(--gold)}
   .safe p{margin:0;color:var(--mute)}
 
   table{width:100%;border-collapse:collapse}
-  td,th{padding:14px 18px;text-align:start}
-  th{color:var(--mute);font-weight:500;font-size:14px;border-bottom:1px solid var(--line)}
+  td,th{padding:15px 22px;text-align:start}
+  th{color:var(--dim);font-weight:500;font-size:13px;border-bottom:1px solid var(--line)}
   tbody tr+tr td{border-top:1px solid var(--line)}
-  .empty{color:var(--mute);text-align:center!important;padding:36px!important}
+  .empty{color:var(--mute);text-align:center!important;padding:40px!important}
 
-  .timeline{position:relative;max-width:640px;margin:auto}
-  .timeline::before{content:"";position:absolute;inset-inline-start:13px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a1),var(--a3))}
-  .tl{position:relative;padding-inline-start:46px;margin-bottom:26px}
-  .tl::before{content:"";position:absolute;inset-inline-start:6px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--a2)}
-  .tl.next::before{border-color:var(--a3);border-style:dashed}
-  .tl b{display:block}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .story{color:var(--mute);margin:0 0 20px;font-size:16px}
+  .story:first-of-type::first-letter{color:var(--gold)}
+  .timeline{position:relative}
+  .timeline::before{content:"";position:absolute;inset-inline-start:7px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--gold),var(--line))}
+  .tl{position:relative;padding-inline-start:40px;margin-bottom:30px}
+  .tl::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);box-shadow:0 0 0 4px var(--bg),0 0 16px rgba(227,180,100,.5)}
+  .tl.next::before{border-style:dashed;box-shadow:0 0 0 4px var(--bg)}
+  .tl b{display:block;font-size:17px}
   .tl p{margin:2px 0 0;color:var(--mute)}
-  .story{max-width:640px;margin:0 auto 36px;text-align:center;color:var(--mute)}
+  @media(max-width:900px){.story-grid{grid-template-columns:1fr;gap:20px}}
 
-  .lk{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:700}
-  .lk .ico{margin:0}
-  .cta{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:56px 24px;position:relative;overflow:hidden}
-  .cta::before{content:"";position:absolute;inset:-1px;background:radial-gradient(400px 200px at 50% 0%,rgba(96,165,250,.2),transparent);pointer-events:none}
-  footer{padding:36px 0;color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+  .lk{display:flex;align-items:center;justify-content:space-between;text-decoration:none;font-weight:700;font-size:17px;padding:24px 26px}
+  .lk .arrow{width:18px;height:18px;color:var(--dim);transition:transform .35s var(--ease),color .3s}
+  .lk:hover .arrow{transform:translate(-4px,-4px);color:var(--gold)}
+  [dir=ltr] .lk .arrow{transform:scaleX(-1)}[dir=ltr] .lk:hover .arrow{transform:scaleX(-1) translate(-4px,-4px)}
 
-  .anim .reveal{opacity:0;transform:translateY(24px);transition:.7s}
-  .anim .reveal.in{opacity:1;transform:none}
+  .cta{text-align:center;border:1px solid var(--line);border-radius:30px;padding:80px 24px;position:relative;overflow:hidden;isolation:isolate}
+  .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%,rgba(227,180,100,.16),transparent)}
+  .cta svg.big{width:64px;height:64px;margin-bottom:12px;animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .cta .sub{margin:14px auto 30px}.cta .ctas{justify-content:center;animation:none}
+  footer{padding:40px 0;color:var(--dim);font-size:13px;text-align:center;border-top:1px solid var(--line)}
 
-  /* scroll progress */
-  #prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:20;background:var(--grad);transform-origin:right;transform:scaleX(0)}
-  [dir=ltr] #prog{transform-origin:left}
+  /* reveal on scroll */
+  .anim .rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+  .anim .rv.in{opacity:1;transform:none;filter:none}
 
-  /* hero particles */
-  #heroNet{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
-  header{position:relative}
-  .hero-in>*{animation:rise .9s both}
-  .hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}
-  .hero-in>*:nth-child(4),.hero-in>*:nth-child(5){animation-delay:.36s}
-  @keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(6px)}}
-  .scrollhint{margin-top:50px;color:var(--mute);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
-  .scrollhint i{width:22px;height:36px;border:2px solid var(--line);border-radius:12px;position:relative}
-  .scrollhint i::after{content:"";position:absolute;top:6px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--a1);animation:wheel 1.6s infinite}
-  @keyframes wheel{to{transform:translateY(12px);opacity:0}}
-
-  /* scrollytelling: the model gets built as you scroll */
-  .scrolly{height:420vh;position:relative}
-  .sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
-  #buildNet{position:absolute;inset:0;width:100%;height:100%}
-  .say{position:relative;text-align:center;pointer-events:none;max-width:760px;padding:0 20px}
-  .say div{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(40px) scale(.96);transition:.6s;font-size:clamp(26px,4.5vw,50px);font-weight:900;line-height:1.5}
-  .say div.on{opacity:1;transform:none}
-  .say div{text-shadow:0 2px 24px #000,0 0 8px #000}
-  .say div small{display:block;font-size:.38em;font-weight:500;color:#d6dbe6;margin-top:10px}
-  .say{height:220px;width:100%}
-  .stepdots{position:absolute;bottom:40px;display:flex;gap:10px}
-  .stepdots b{width:8px;height:8px;border-radius:50%;background:var(--line);transition:.3s}
-  .stepdots b.on{background:var(--a1);width:26px;border-radius:4px}
-
-  /* big "free" statement that fills as you scroll */
-  .free{padding:140px 0;text-align:center}
-  .free h2{font-size:clamp(40px,9vw,120px);line-height:1.25;font-weight:900;margin:0;
-    background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3)) no-repeat,linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12));
-    background-size:var(--fill,0%) 100%,100% 100%;background-position:right;-webkit-background-clip:text;background-clip:text;color:transparent}
-  [dir=ltr] .free h2{background-position:left}
-  .free p{color:var(--mute);font-size:clamp(16px,2.2vw,22px);max-width:720px;margin:26px auto 0}
-  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
-  .chips span{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
-
-  /* cards slide in from alternating sides */
-  .anim .fly{opacity:0;transition:.8s cubic-bezier(.2,.8,.2,1)}
-  .anim .fly:nth-child(odd){transform:translateX(80px) rotate(3deg)}
-  .anim .fly:nth-child(even){transform:translateX(-80px) rotate(-3deg)}
-  .anim .fly.in{opacity:1;transform:none}
-
-  /* floating orbs drifting with scroll (parallax) */
-  .orb{position:fixed;border-radius:50%;filter:blur(60px);z-index:-1;pointer-events:none;opacity:.35}
-  .o1{width:320px;height:320px;background:var(--a1);top:30%;right:-120px}
-  .o2{width:260px;height:260px;background:var(--a3);top:70%;left:-100px}
-
-  /* without JS: show the story as plain text, nothing hidden */
   html:not(.anim) .scrolly{height:auto;padding:60px 0}
   html:not(.anim) .sticky{position:relative;height:auto;display:block}
   html:not(.anim) #buildNet,html:not(.anim) .stepdots{display:none}
   html:not(.anim) .say{height:auto}
-  html:not(.anim) .say div{position:relative;opacity:1;transform:none;margin:30px 0}
+  html:not(.anim) .say div{position:relative;opacity:1;transform:none;filter:none;margin:30px 0}
   html:not(.anim) .free h2{--fill:100%}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scrolly{height:auto}.sticky{position:relative}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .w{opacity:1;transform:none;filter:none}
+    .scrolly{height:auto}.sticky{position:relative}
+  }
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<div id="prog"></div>
-<div class="orb o1" data-speed="-0.25"></div>
-<div class="orb o2" data-speed="0.18"></div>
+<div class="aura"></div><div class="grain"></div><div id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9723c"/><stop offset=".55" stop-color="#e3b464"/><stop offset="1" stop-color="#f6d79b"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <path fill="url(#g)" d="M32 6c3 7 9 11 17 12-5 3-8 7-9 12 5-1 10 0 15 3-7 2-12 6-15 12 0 0-3 9-8 13-5-4-8-13-8-13-3-6-8-10-15-12 5-3 10-4 15-3-1-5-4-9-9-12 8-1 14-5 17-12z"/>
+      <circle cx="32" cy="27" r="2.6" fill="#09090b"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M17 7 7 17M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="scale(-1 1) translate(-24 0)"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+    <symbol id="i-piece" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6z"/><path d="M4 14h6v6H4z" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </defs>
+</svg>
 
 <nav><div class="wrap">
-  <div class="logo"><i>س</i><span data-t="brand">سیمرغ</span></div>
+  <a class="logo" href="#"><svg><use href="#mark"/></svg><span data-t="brand">سیمرغ</span></a>
   <div class="links">
-    <a href="#status" data-t="nStatus">وضعیت</a>
+    <a href="#try" data-t="nTry">دمو</a>
     <a href="#help" data-t="nHelp">کمک</a>
     <a href="#safe" data-t="nSafe">امنیت</a>
     <a href="#story" data-t="nStory">داستان</a>
     <button class="lang" id="lang">English</button>
+    <a class="navcta" id="navChat" href="chat/" data-t="nChat">گفتگو</a>
   </div>
 </div></nav>
 
 <div class="wrap">
-  <header class="hero-in">
-    <canvas id="heroNet"></canvas>
-    <div class="pill"><b></b><span data-t="pill">از صفر · بازمتن · رایگان</span></div>
-    <h1 data-t="hero">اولین مدل زبانی فارسی که با <span>کارت گرافیک مردم</span> ساخته می‌شه</h1>
-    <p class="sub" data-t="heroSub">بدون هیچ مدل یا وزن آماده. تو کارتت رو قرض می‌دی، ما با هم یه مدل فارسی می‌سازیم که مال همه‌ست.</p>
-    <a class="btn main" id="demoLink" href="#" data-t="try">امتحانش کن ←</a>
-    <a class="btn alt" href="#help" data-t="lend">کارتت رو قرض بده</a>
-    <div class="scrollhint"><i></i><span data-t="scroll">پایین برو و ببین چطوری ساخته می‌شه</span></div>
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="pill"><b></b><span data-t="pill">از صفر · بازمتن · رایگان</span></div>
+      <h1 id="h1" data-t="hero">اولین مدل زبانی فارسی که با <span class="hl">کارت گرافیک مردم</span> ساخته می‌شه</h1>
+      <p class="sub" data-t="heroSub">بدون هیچ مدل یا وزن آماده. تو کارتت رو قرض می‌دی، ما با هم یه مدل فارسی می‌سازیم که مال همه‌ست.</p>
+      <div class="ctas">
+        <a class="btn main" id="demoLink" href="chat/"><span data-t="try">با سیمرغ حرف بزن</span><svg><use href="#arrow"/></svg></a>
+        <a class="btn alt" href="#help" data-t="lend">کارتت رو قرض بده</a>
+      </div>
+      <div class="facts">
+        <div><b data-count="105">۱۰۵</b><span data-t="f1">میلیون پارامتر</span></div>
+        <div><b data-count="2">۲</b><span data-t="f2">میلیارد توکن متن فارسی</span></div>
+        <div><b data-count="0">۰</b><span data-t="f3">وزن آماده</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><canvas id="bird"></canvas></div>
   </header>
+</div>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<div class="wrap">
+  <section id="try">
+    <div class="demo">
+      <div>
+        <div class="head rv" style="margin-bottom:0">
+          <div class="eyebrow" data-t="eTry">۰۱ · دمو</div>
+          <h2 data-t="sTry">سیمرغ، توی مرورگر خودت</h2>
+          <p class="lead" data-t="tryP">مدل کامل دانلود می‌شه و روی دستگاه خودت اجرا می‌شه. نه سروری در کاره، نه ثبت‌نامی.</p>
+        </div>
+        <ul class="feat">
+          <li class="rv" style="--d:1"><svg><use href="#i-device"/></svg><span data-t="ft1"><b>روی دستگاه خودت</b>؛ پیام‌هات هیچ‌جا فرستاده نمی‌شن.</span></li>
+          <li class="rv" style="--d:2"><svg><use href="#i-down"/></svg><span data-t="ft2"><b>یه بار دانلود</b>؛ حدود ۱۰۸ مگابایت، بار بعد آنی.</span></li>
+          <li class="rv" style="--d:3"><svg><use href="#i-code"/></svg><span data-t="ft3"><b>جاوااسکریپت خالص</b>؛ همون مدل PyTorch، بدون هیچ کتابخونه‌ای.</span></li>
+        </ul>
+        <a class="btn main rv" style="--d:4" href="chat/"><span data-t="try2">شروع گفتگو</span><svg><use href="#arrow"/></svg></a>
+      </div>
+      <div class="window rv" style="--d:2" aria-hidden="true">
+        <div class="bar3"><i></i><i></i><i></i></div>
+        <div class="bubble u" data-t="w1">سلام، خوبی؟</div>
+        <div class="bubble b"><svg><use href="#mark"/></svg><span class="dots"><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <section class="scrolly" id="build">
@@ -208,113 +315,128 @@
 <div class="wrap">
   <section class="free" id="free">
     <h2 data-t="freeH">مدل نهایی کاملاً رایگان منتشر می‌شه</h2>
-    <p data-t="freeP">وزن‌ها، کد و داده‌ها همه عمومی می‌شن. هر کسی می‌تونه دانلودش کنه، ازش استفاده کنه، روش بسازه یا بهترش کنه؛ بدون هیچ هزینه‌ای، برای همیشه.</p>
-    <div class="chips"><span data-t="c1">🆓 رایگان</span><span data-t="c2">📖 بازمتن</span><span data-t="c3">⬇️ قابل دانلود</span><span data-t="c4">🤝 مال همه</span></div>
+    <p class="rv" data-t="freeP">وزن‌ها، کد و داده‌ها همه عمومی می‌شن. هر کسی می‌تونه دانلودش کنه، ازش استفاده کنه، روش بسازه یا بهترش کنه؛ بدون هیچ هزینه‌ای، برای همیشه.</p>
+    <div class="chips rv" style="--d:1"><span data-t="c1">رایگان</span><span data-t="c2">بازمتن</span><span data-t="c3">قابل دانلود</span><span data-t="c4">مال همه</span></div>
   </section>
 
-  <section id="status" class="reveal">
-    <div class="head"><div class="eyebrow" data-t="eLive">زنده</div><h2 data-t="sStatus">الان کجاییم؟</h2></div>
+  <section id="status">
+    <div class="head rv"><div class="eyebrow" data-t="eLive">۰۲ · زنده</div><h2 data-t="sStatus">الان کجاییم؟</h2></div>
     <div class="grid">
-      <div class="card stat"><div class="num" id="online">—</div><div class="lbl" data-t="online">نفر الان آنلاین</div></div>
-      <div class="card stat"><div class="num" id="hours">—</div><div class="lbl" data-t="hours">ساعت کارت گرافیک اهدا شده</div></div>
-      <div class="card stat"><div class="num" id="pct">—</div><div class="lbl" data-t="pct">پیشرفت آموزش</div><div class="bar"><i id="pctBar"></i></div></div>
+      <div class="card stat rv" style="--d:0"><div class="num" id="online">—</div><div class="lbl" data-t="online">نفر الان آنلاین</div></div>
+      <div class="card stat rv" style="--d:1"><div class="num" id="hours">—</div><div class="lbl" data-t="hours">ساعت کارت گرافیک اهدا شده</div></div>
+      <div class="card stat rv" style="--d:2"><div class="num" id="pct">—</div><div class="lbl" data-t="pct">پیشرفت آموزش</div><div class="meter"><i id="pctBar"></i></div></div>
     </div>
     <p class="note" id="statusNote" data-t="noStatus">آمار زنده بعد از شروع آموزش گروهی این‌جا نشون داده می‌شه.</p>
   </section>
 
-  <section id="help" class="reveal">
-    <div class="head"><div class="eyebrow" data-t="eHelp">مشارکت</div><h2 data-t="sHelp">چطوری کمک کنم؟</h2></div>
+  <section id="help">
+    <div class="head rv"><div class="eyebrow" data-t="eHelp">۰۳ · مشارکت</div><h2 data-t="sHelp">چطوری کمک کنم؟</h2></div>
     <div class="grid">
-      <div class="card"><div class="ico">🖥️</div><h3 data-t="minHw">حداقل سخت‌افزار</h3>
+      <div class="card rv" style="--d:0"><div class="ico"><svg><use href="#i-chip"/></svg></div><h3 data-t="minHw">حداقل سخت‌افزار</h3>
         <ul data-t="hwList"><li>کارت NVIDIA با ۸ گیگ حافظه یا بیشتر</li><li>۱۶ گیگ رم</li><li>۲۰ گیگ فضای خالی</li><li>اینترنت پایدار</li></ul></div>
-      <div class="card"><div class="ico">🪟</div><h3 data-t="win">ویندوز</h3>
+      <div class="card rv" style="--d:1"><div class="ico"><svg><use href="#i-win"/></svg></div><h3 data-t="win">ویندوز</h3>
         <ol class="steps" data-t="winSteps"><li>برنامه رو از GitHub دانلود کن</li><li>اجراش کن و حالت کار رو انتخاب کن</li><li>«شروع» رو بزن؛ همین!</li></ol></div>
-      <div class="card"><div class="ico">🐧</div><h3 data-t="linux">لینوکس</h3>
+      <div class="card rv" style="--d:2"><div class="ico"><svg><use href="#i-term"/></svg></div><h3 data-t="linux">لینوکس</h3>
         <ol class="steps" data-t="linuxSteps"><li>مخزن رو از GitHub بگیر</li><li>دستور نصب README رو اجرا کن</li><li>برنامه رو اجرا کن</li></ol></div>
     </div>
     <p class="note" data-t="soon">برنامه‌ی داوطلب در حال ساخته؛ به‌زودی لینکش این‌جا میاد.</p>
   </section>
 
-  <section id="safe" class="reveal">
-    <div class="head"><div class="eyebrow" data-t="eSafe">خیالت راحت</div><h2 data-t="sSafe">امنیت و شفافیت</h2></div>
+  <section id="safe">
+    <div class="head rv"><div class="eyebrow" data-t="eSafe">۰۴ · خیالت راحت</div><h2 data-t="sSafe">امنیت و شفافیت</h2></div>
     <div class="safe">
-      <div><span>🧩</span><p data-t="s1">برنامه فقط تکه‌ای از مدل رو آموزش می‌ده و نتیجه رو می‌فرسته؛ کار دیگه‌ای نمی‌کنه.</p></div>
-      <div><span>🔒</span><p data-t="s2">به فایل‌های شخصیت هیچ دسترسی‌ای نداره.</p></div>
-      <div><span>📖</span><p data-t="s3">کدش کامل بازه و هر کسی می‌تونه بخونه‌ش.</p></div>
-      <div><span>⏹️</span><p data-t="s4">هر وقت خواستی با یه کلیک می‌بندیش.</p></div>
-      <div><span>🌙</span><p data-t="s5">حالت «فقط شب‌ها» داره.</p></div>
-      <div><span>⚡</span><p data-t="s6">حالت «حداکثر ۷۰٪ قدرت» داره، چون برق با خودته.</p></div>
+      <div class="rv" style="--d:0"><svg><use href="#i-piece"/></svg><p data-t="s1">برنامه فقط تکه‌ای از مدل رو آموزش می‌ده و نتیجه رو می‌فرسته؛ کار دیگه‌ای نمی‌کنه.</p></div>
+      <div class="rv" style="--d:1"><svg><use href="#i-lock"/></svg><p data-t="s2">به فایل‌های شخصیت هیچ دسترسی‌ای نداره.</p></div>
+      <div class="rv" style="--d:2"><svg><use href="#i-eye"/></svg><p data-t="s3">کدش کامل بازه و هر کسی می‌تونه بخونه‌ش.</p></div>
+      <div class="rv" style="--d:3"><svg><use href="#i-stop"/></svg><p data-t="s4">هر وقت خواستی با یه کلیک می‌بندیش.</p></div>
+      <div class="rv" style="--d:4"><svg><use href="#i-moon"/></svg><p data-t="s5">حالت «فقط شب‌ها» داره.</p></div>
+      <div class="rv" style="--d:5"><svg><use href="#i-bolt"/></svg><p data-t="s6">حالت «حداکثر ۷۰٪ قدرت» داره، چون برق با خودته.</p></div>
     </div>
   </section>
 
-  <section id="fame" class="reveal">
-    <div class="head"><div class="eyebrow" data-t="eFame">قدردانی</div><h2 data-t="sFame">جدول افتخار</h2></div>
-    <div class="card" style="padding:0">
+  <section id="fame">
+    <div class="head rv"><div class="eyebrow" data-t="eFame">۰۵ · قدردانی</div><h2 data-t="sFame">جدول افتخار</h2></div>
+    <div class="card rv" style="padding:0">
       <table>
         <thead><tr><th>#</th><th data-t="name">اسم</th><th data-t="gpuH">ساعت کارت</th></tr></thead>
-        <tbody id="fameBody"><tr><td colspan="3" class="empty" data-t="fameEmpty">🏆 اولین کمک‌کننده می‌تونی تو باشی.</td></tr></tbody>
+        <tbody id="fameBody"><tr><td colspan="3" class="empty" data-t="fameEmpty">اولین کمک‌کننده می‌تونی تو باشی.</td></tr></tbody>
       </table>
     </div>
   </section>
 
-  <section id="story" class="reveal">
-    <div class="head"><div class="eyebrow" data-t="eStory">از کجا شروع شد</div><h2 data-t="sStory">داستان پروژه</h2></div>
-    <p class="story" data-t="story0">چرا «سیمرغ»؟ توی منطق‌الطیر عطار، پرنده‌ها راه میفتن تا سیمرغ رو پیدا کنن. آخر راه سی تا پرنده می‌رسن و می‌فهمن سیمرغ خودِ همون «سی مرغ»ـه. این مدل هم همینه: هر کارت گرافیک یه پرنده‌ست و همه با هم سیمرغ می‌شن.</p>
-    <p class="story" data-t="story1">این پروژه روی یه لپ‌تاپ شروع شد. همه‌چیز از صفر نوشته شد: توکنایزر، مدل و آموزش. داده‌ها از ویکی‌پدیای فارسی و FineWeb-2 اومدن.</p>
-    <div class="timeline">
-      <div class="tl"><b data-t="t1">مدل ۱۰ میلیونی</b><p data-t="t1p">اولین قدم؛ یاد گرفت فارسی بنویسه.</p></div>
-      <div class="tl"><b data-t="t2">مدل ۳۰ میلیونی</b><p data-t="t2p">با آموزش گفتگو و نظرهای دستی.</p></div>
-      <div class="tl"><b data-t="t3">مدل ۱۰۰ میلیونی</b><p data-t="t3p">روی ۲ میلیارد توکن، با لپ‌تاپ و Colab.</p></div>
-      <div class="tl next"><b data-t="t4">مدل ۱ تا ۲ میلیاردی</b><p data-t="t4p">قدم بعد؛ با کارت گرافیک تو.</p></div>
+  <section id="story">
+    <div class="head rv"><div class="eyebrow" data-t="eStory">۰۶ · از کجا شروع شد</div><h2 data-t="sStory">داستان پروژه</h2></div>
+    <div class="story-grid">
+      <div>
+        <p class="story rv" data-t="story0">چرا «سیمرغ»؟ توی منطق‌الطیر عطار، پرنده‌ها راه میفتن تا سیمرغ رو پیدا کنن. آخر راه سی تا پرنده می‌رسن و می‌فهمن سیمرغ خودِ همون «سی مرغ»ـه. این مدل هم همینه: هر کارت گرافیک یه پرنده‌ست و همه با هم سیمرغ می‌شن.</p>
+        <p class="story rv" style="--d:1" data-t="story1">این پروژه روی یه لپ‌تاپ شروع شد. همه‌چیز از صفر نوشته شد: توکنایزر، مدل و آموزش. داده‌ها از ویکی‌پدیای فارسی و FineWeb-2 اومدن.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl rv" style="--d:0"><b data-t="t1">مدل ۱۰ میلیونی</b><p data-t="t1p">اولین قدم؛ یاد گرفت فارسی بنویسه.</p></div>
+        <div class="tl rv" style="--d:1"><b data-t="t2">مدل ۳۰ میلیونی</b><p data-t="t2p">با آموزش گفتگو و نظرهای دستی.</p></div>
+        <div class="tl rv" style="--d:2"><b data-t="t3">مدل ۱۰۰ میلیونی</b><p data-t="t3p">روی ۲ میلیارد توکن، با لپ‌تاپ و Colab.</p></div>
+        <div class="tl next rv" style="--d:3"><b data-t="t4">مدل ۱ تا ۲ میلیاردی</b><p data-t="t4p">قدم بعد؛ با کارت گرافیک تو.</p></div>
+      </div>
     </div>
   </section>
 
-  <section id="links" class="reveal">
+  <section id="links" style="padding-top:20px">
     <div class="grid">
-      <a class="card lk" id="lGithub" href="#"><div class="ico">💻</div>GitHub</a>
-      <a class="card lk" id="lHf" href="#"><div class="ico">🤗</div>Hugging Face</a>
-      <a class="card lk" id="lTg" href="#"><div class="ico">✈️</div><span data-t="tg">کانال تلگرام</span></a>
-      <a class="card lk" id="lMail" href="#"><div class="ico">✉️</div><span data-t="contact">تماس</span></a>
+      <a class="card lk rv" style="--d:0" id="lGithub" href="#">GitHub<svg class="arrow"><use href="#ne"/></svg></a>
+      <a class="card lk rv" style="--d:1" id="lHf" href="#">Hugging Face<svg class="arrow"><use href="#ne"/></svg></a>
+      <a class="card lk rv" style="--d:2" id="lTg" href="#"><span data-t="tg">کانال تلگرام</span><svg class="arrow"><use href="#ne"/></svg></a>
+      <a class="card lk rv" style="--d:3" id="lMail" href="#"><span data-t="contact">تماس</span><svg class="arrow"><use href="#ne"/></svg></a>
     </div>
   </section>
 
-  <section class="reveal">
-    <div class="cta">
+  <section>
+    <div class="cta rv">
+      <svg class="big"><use href="#mark"/></svg>
       <h2 data-t="ctaH">بیا با هم بسازیمش</h2>
-      <p class="sub" style="margin-bottom:24px" data-t="ctaP">هر ساعت کارت گرافیک تو، مدل رو یه قدم جلوتر می‌بره.</p>
-      <a class="btn main" href="#help" data-t="lend">کارتت رو قرض بده</a>
+      <p class="sub" data-t="ctaP">هر ساعت کارت گرافیک تو، مدل رو یه قدم جلوتر می‌بره.</p>
+      <div class="ctas">
+        <a class="btn main" href="#help"><span data-t="lend2">کارتت رو قرض بده</span><svg><use href="#arrow"/></svg></a>
+        <a class="btn alt" href="chat/" data-t="try3">اول امتحانش کن</a>
+      </div>
     </div>
   </section>
 </div>
 <footer data-t="foot">سیمرغ · کد با مجوز MIT · داده‌ها: ویکی‌پدیای فارسی و FineWeb-2</footer>
 
 <script>
-// Fill these once the accounts exist.
-const LINKS = {demo:"https://huggingface.co/spaces/simorgh-lm/chat", github:"https://github.com/Persian-GPT/simorgh", hf:"https://huggingface.co/simorgh-lm", telegram:"#", contact:"#"};
-for (const [id,k] of [["demoLink","demo"],["lGithub","github"],["lHf","hf"],["lTg","telegram"],["lMail","contact"]])
+const LINKS = {github:"https://github.com/Persian-GPT/simorgh", hf:"https://huggingface.co/simorgh-lm", telegram:"#", contact:"#"};
+for (const [id,k] of [["lGithub","github"],["lHf","hf"],["lTg","telegram"],["lMail","contact"]])
   document.getElementById(id).href = LINKS[k];
 
 const EN = {
-  brand:"Simorgh", nStatus:"Status", nHelp:"Help", nSafe:"Safety", nStory:"Story",
+  brand:"Simorgh", nTry:"Demo", nHelp:"Help", nSafe:"Safety", nStory:"Story", nChat:"Chat",
   pill:"From scratch · Open source · Free",
-  hero:"The first Persian language model built with <span>people's GPUs</span>",
+  hero:"The first Persian language model built with <span class=\"hl\">people's GPUs</span>",
   heroSub:"No pretrained weights. You lend your GPU, together we build a Persian model that belongs to everyone.",
-  try:"Try it →", lend:"Lend your GPU", eLive:"LIVE", sStatus:"Where are we now?",
+  try:"Talk to Simorgh", try2:"Start chatting", try3:"Try it first", lend:"Lend your GPU", lend2:"Lend your GPU",
+  f1:"million parameters", f2:"billion tokens of Persian text", f3:"pretrained weights",
+  eTry:"01 · DEMO", sTry:"Simorgh, in your own browser",
+  tryP:"The whole model downloads and runs on your device. No server, no sign-up.",
+  ft1:"<b>On your device</b>; your messages are never sent anywhere.",
+  ft2:"<b>Downloads once</b>; about 108 MB, instant next time.",
+  ft3:"<b>Plain JavaScript</b>; the same PyTorch model, no libraries.",
+  w1:"Hi, how are you?",
+  eLive:"02 · LIVE", sStatus:"Where are we now?",
   online:"people online now", hours:"GPU hours donated", pct:"training progress",
   noStatus:"Live stats will appear here once group training starts.",
-  eHelp:"CONTRIBUTE", sHelp:"How can I help?", minHw:"Minimum hardware",
+  eHelp:"03 · CONTRIBUTE", sHelp:"How can I help?", minHw:"Minimum hardware",
   hwList:"<li>NVIDIA GPU with 8 GB or more</li><li>16 GB RAM</li><li>20 GB free disk</li><li>Stable internet</li>",
   win:"Windows", winSteps:"<li>Download the app from GitHub</li><li>Run it and pick a work mode</li><li>Press Start. Done!</li>",
   linux:"Linux", linuxSteps:"<li>Clone the repo from GitHub</li><li>Run the README install command</li><li>Start the app</li>",
   soon:"The volunteer app is being built; its link will appear here soon.",
-  eSafe:"PEACE OF MIND", sSafe:"Safety and transparency",
+  eSafe:"04 · PEACE OF MIND", sSafe:"Safety and transparency",
   s1:"The app only trains a piece of the model and sends the result; nothing else.",
   s2:"It has no access to your personal files.", s3:"Its code is fully open for anyone to read.",
   s4:"Close it any time with one click.", s5:"It has a \"nights only\" mode.",
   s6:"It has a \"max 70% power\" mode, since you pay for the electricity.",
-  eFame:"THANK YOU", sFame:"Hall of fame", name:"Name", gpuH:"GPU hours",
-  fameEmpty:"🏆 You could be the first contributor.",
-  eStory:"HOW IT STARTED", sStory:"Project story",
+  eFame:"05 · THANK YOU", sFame:"Hall of fame", name:"Name", gpuH:"GPU hours",
+  fameEmpty:"You could be the first contributor.",
+  eStory:"06 · HOW IT STARTED", sStory:"Project story",
   story0:"Why \"Simorgh\"? In Attar's Conference of the Birds, the birds set out to find the Simorgh. Only thirty reach the end, and they discover the Simorgh is themselves: \"si morgh\" means \"thirty birds\". This model is the same: every GPU is a bird, and together they become the Simorgh.",
   story1:"This project started on one laptop. Everything was written from scratch: tokenizer, model and training. Data comes from Persian Wikipedia and FineWeb-2.",
   t1:"10M model", t1p:"The first step; it learned to write Persian.",
@@ -324,145 +446,232 @@ const EN = {
   tg:"Telegram channel", contact:"Contact",
   ctaH:"Let's build it together", ctaP:"Every GPU hour you give moves the model one step forward.",
   foot:"Simorgh · Code under MIT · Data: Persian Wikipedia and FineWeb-2",
-  scroll:"Scroll down and watch it get built",
   b0:"It all started with one laptop<small>One GPU, one small Persian model</small>",
   b1:"Then you showed up<small>People's GPUs, from every city, connect together</small>",
   b2:"Thousands of hours of teamwork<small>Each GPU trains a piece of the model</small>",
   b3:"Thirty birds, one Simorgh<small>All the GPUs together become one Persian model; free and open source</small>",
   freeH:"The final model will be released completely free",
   freeP:"Weights, code and data all go public. Anyone can download it, use it, build on it or improve it; no cost, forever.",
-  c1:"🆓 Free", c2:"📖 Open source", c3:"⬇️ Downloadable", c4:"🤝 Everyone's"
+  c1:"Free", c2:"Open source", c3:"Downloadable", c4:"Everyone's"
 };
+const MQ = {fa:["سی مرغ","یک سیمرغ","از صفر","بازمتن","رایگان","مال همه"], en:["Thirty birds","One Simorgh","From scratch","Open source","Free","Everyone's"]};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+
+// headline appears word by word
+function splitWords(el) {
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++); s.textContent = part; frag.append(s);
+      });
+      n.replaceWith(frag);
+    } else walk(n);
+  });
+  walk(el);
+}
+function marquee(lang) {
+  const words = MQ[lang], row = [...words, ...words].map(w => `<span>${w}</span><span>✦</span>`).join("");
+  $("mq").innerHTML = row + row;
+}
+
 const FA = {};
 document.querySelectorAll("[data-t]").forEach(e => FA[e.dataset.t] ??= e.innerHTML);
 let en = false;
-document.getElementById("lang").onclick = () => {
+$("lang").onclick = () => {
   en = !en;
   document.documentElement.lang = en ? "en" : "fa";
   document.documentElement.dir = en ? "ltr" : "rtl";
-  document.getElementById("lang").textContent = en ? "فارسی" : "English";
+  $("lang").textContent = en ? "فارسی" : "English";
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = (en ? EN : FA)[e.dataset.t]);
+  splitWords($("h1")); marquee(en ? "en" : "fa"); countUp();
 };
+splitWords($("h1")); marquee("fa");
 
-// Fade-in on scroll; content stays visible if anything goes wrong.
+// numbers count up
+function countUp() {
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const end = +el.dataset.count, fmt = n => en ? String(n) : n.toLocaleString("fa-IR"), t0 = performance.now();
+    if (reduce || !end) { el.textContent = fmt(end); return; }
+    const tick = now => { const p = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(end * e)); if (p < 1) requestAnimationFrame(tick); };
+    setTimeout(() => requestAnimationFrame(tick), 1200);
+  });
+}
+countUp();
+
+// reveal on scroll; everything shows anyway after a moment if observers misbehave
 if ("IntersectionObserver" in window) {
   document.documentElement.classList.add("anim");
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:0});
-  document.querySelectorAll(".reveal").forEach(e => io.observe(e));
-  setTimeout(() => document.querySelectorAll(".reveal").forEach(e => e.classList.add("in")), 1500);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".rv").forEach(e => io.observe(e));
 }
 
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const COLS = ["#34d399", "#60a5fa", "#a78bfa"];
+// spotlight that follows the pointer on cards
+document.addEventListener("pointermove", e => {
+  for (const c of document.querySelectorAll(".card")) {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
+  }
+}, {passive:true});
 
-// cards fly in from alternating sides
-if (!reduce && "IntersectionObserver" in window) {
-  const els = document.querySelectorAll(".grid>.card,.safe>div,.tl");
-  els.forEach(e => e.classList.add("fly"));
-  const fo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.15});
-  els.forEach(e => fo.observe(e));
-  setTimeout(() => els.forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); }), 1500);
-}
+// magnetic buttons
+if (!reduce && matchMedia("(pointer:fine)").matches) document.querySelectorAll(".btn.main").forEach(b => {
+  b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+  b.addEventListener("pointerleave", () => b.style.transform = "");
+});
 
-// hero: drifting network of nodes
-function heroNet() {
-  const c = document.getElementById("heroNet"), x = c.getContext("2d");
-  let W, H, pts;
+const GOLD = ["#f6d79b", "#e3b464", "#e3b464", "#d9723c", "#fff1d0"];
+
+// hero: thousands of specks of light fly in and draw the Simorgh, then it breathes and reacts to the pointer
+function heroBird() {
+  const c = $("bird"), x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+  // the bird as strokes (cubic curves) in a box roughly -110..110 × -80..115
+  const S = [], cub = (a, b, d, e) => S.push([a, b, d, e]);
+  const edge = [[5,-6],[28,-42],[62,-72],[98,-62]];  // leading edge of the right wing
+  const at0 = (t) => { const u = 1 - t, [a, b, d, e] = edge;
+    return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*d[0] + t*t*t*e[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*d[1] + t*t*t*e[1]]; };
+  for (const sign of [1, -1]) {
+    const m = ([a, b]) => [a * sign, b];
+    cub(...edge.map(m));
+    for (let i = 0; i < 9; i++) {  // feathers hang from the edge: short and downward near the body, long and outward at the tip
+      const k = i / 8, [bx, by] = at0(.16 + .84 * k), ang = (1 - k) * 1.35 + k * .35, L = 22 + 20 * k * k + 6 * Math.sin(k * 3);
+      const ex = bx + Math.cos(ang) * L, ey = by + Math.sin(ang) * L;
+      cub(m([bx, by]), m([bx + Math.cos(ang) * L * .35 + 4, by + Math.sin(ang) * L * .35]), m([ex - 4, ey - 6]), m([ex, ey]));
+    }
+  }
+  cub([0,-8],[-7,-20],[-7,-32],[0,-42]);                  // neck
+  cub([0,-42],[6,-50],[14,-46],[17,-40]);                 // head and beak
+  cub([-1,-46],[-8,-56],[-14,-62],[-18,-72]);             // crest
+  cub([1,-47],[-2,-60],[-2,-68],[2,-78]);
+  cub([2,-46],[6,-56],[10,-62],[14,-68]);
+  cub([0,-8],[9,2],[8,14],[0,24]);                        // body
+  cub([0,24],[-6,52],[-42,62],[-40,102]);                 // tail
+  cub([0,24],[10,58],[-12,82],[2,114]);
+  cub([0,24],[14,50],[46,64],[42,100]);
+  const at = ([a, b, d, e], t) => { const u = 1 - t;
+    return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*d[0] + t*t*t*e[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*d[1] + t*t*t*e[1]]; };
+  const len = s => { let L = 0, p = at(s, 0); for (let k = 1; k <= 20; k++) { const q = at(s, k / 20); L += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } return L; };
+  const lens = S.map(len), total = lens.reduce((a, b) => a + b);
+  const N = innerWidth < 700 ? 1000 : 2300, pts = [];
+  S.forEach((s, si) => { const n = Math.round(N * lens[si] / total);
+    for (let k = 0; k < n; k++) { const t = Math.random(), [tx, ty] = at(s, t);
+      pts.push({tx: tx + (Math.random() - .5) * 3, ty: ty + (Math.random() - .5) * 3, x: 0, y: 0, vx: 0, vy: 0,
+        delay: (si / S.length) * 900 + t * 500 + Math.random() * 300, s: Math.random() * 1.5 + .7,
+        c: GOLD[Math.random() * GOLD.length | 0], ph: Math.random() * 7}); } });
+  // the "eyes" of the tail feathers
+  for (const [ex, ey] of [[-40,102],[2,114],[42,100]]) for (let k = 0; k < 40; k++) { const a = k / 40 * 6.283;
+    pts.push({tx: ex + Math.cos(a) * 6, ty: ey + Math.sin(a) * 6, x: 0, y: 0, vx: 0, vy: 0, delay: 1500 + k * 8, s: 1.1, c: "#f6d79b", ph: a}); }
+
+  let W, H, scale, cx, cy, mouse = {x: -1e4, y: -1e4}, t0 = performance.now(), seen = true;
   const size = () => {
-    W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio;
-    pts = Array.from({length: Math.min(70, W / 22 | 0)}, () => ({x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, c: COLS[Math.random() * 3 | 0]}));
+    W = c.width = c.offsetWidth * dpr; H = c.height = c.offsetHeight * dpr;
+    scale = Math.min(W / 290, H / 225); cx = W / 2; cy = H / 2 - 12 * scale;
+    for (const p of pts) if (!p.x && !p.y) { const a = Math.random() * 6.283, r = Math.max(W, H) * (.5 + Math.random() * .5);
+      p.x = cx + Math.cos(a) * r; p.y = cy + Math.sin(a) * r; }
   };
   size(); addEventListener("resize", size);
-  (function loop() {
+  c.parentElement.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); mouse = {x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr}; });
+  c.parentElement.addEventListener("pointerleave", () => mouse = {x: -1e4, y: -1e4});
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) requestAnimationFrame(loop); }).observe(c);
+
+  function loop(now) {
+    const ms = now - t0, t = ms / 1000;
     x.clearRect(0, 0, W, H);
-    const d = 140 * devicePixelRatio;
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, 120 * scale);
+    g.addColorStop(0, `rgba(227,180,100,${.10 + .03 * Math.sin(t * 1.3)})`); g.addColorStop(1, "rgba(227,180,100,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = "lighter";
+    const flap = Math.sin(t * 1.4), R = 70 * dpr;
     for (const p of pts) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1;
-      if (p.y < 0 || p.y > H) p.vy *= -1;
+      if (ms > p.delay || reduce) {
+        const wing = Math.min(1, Math.abs(p.tx) / 100);
+        const gx = cx + p.tx * scale * (1 + .03 * flap * wing), gy = cy + (p.ty - flap * 7 * wing * wing) * scale + Math.sin(t * 2 + p.ph) * 1.2 * dpr;
+        p.vx += (gx - p.x) * .035; p.vy += (gy - p.y) * .035;
+      } else { p.vx += Math.sin(p.y * .004 + t) * .25; p.vy += Math.cos(p.x * .004 + t) * .25; }
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < R * R) { const f = (1 - Math.sqrt(d2) / R) * 3.2; const d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.vx *= .84; p.vy *= .84; p.x += p.vx; p.y += p.vy;
+      x.globalAlpha = .55 + .45 * Math.sin(t * 3 + p.ph * 3);
+      x.fillStyle = p.c; const s = p.s * dpr; x.fillRect(p.x - s / 2, p.y - s / 2, s, s);
     }
-    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j], k = Math.hypot(a.x - b.x, a.y - b.y);
-      if (k < d) { x.strokeStyle = `rgba(150,170,255,${.25 * (1 - k / d)})`; x.lineWidth = devicePixelRatio;
-        x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
-    }
-    for (const p of pts) { x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 2.2 * devicePixelRatio, 0, 7); x.fill(); }
-    if (!reduce) requestAnimationFrame(loop);
-  })();
+    x.globalAlpha = 1; x.globalCompositeOperation = "source-over";
+    if (seen && !reduce) requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 }
 
-// scrollytelling: GPUs appear and wire up to a central "brain" as you scroll
+// story: little birds arrive from everywhere and fly into one big light
 const build = (() => {
-  const sec = document.getElementById("build"), c = document.getElementById("buildNet"), x = c.getContext("2d");
+  const sec = $("build"), c = $("buildNet"), x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
   const says = [...sec.querySelectorAll(".say div")], dots = [...sec.querySelectorAll(".stepdots b")];
-  let W, H, nodes = [], t = 0;
+  let W, H, birds = [], t = 0;
   const size = () => {
-    W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio;
-    nodes = Array.from({length: 160}, (_, i) => {
-      const ang = Math.random() * Math.PI * 2, r = (.22 + Math.random() * .3) * Math.min(W, H) * (i ? 1 : 0);
-      return {a: ang, r, order: i / 160, c: COLS[i % 3], ph: Math.random() * 7};
-    });
+    W = c.width = c.offsetWidth * dpr; H = c.height = c.offsetHeight * dpr;
+    birds = Array.from({length: 140}, (_, i) => ({a: Math.random() * 6.283, r: (.24 + Math.random() * .32) * Math.min(W, H) * (i ? 1 : 0),
+      c: GOLD[i % GOLD.length], ph: Math.random() * 7, sp: .6 + Math.random() * .8}));
   };
   size(); addEventListener("resize", size);
-  return p => {  // p = 0..1 progress through the section
+  const bird = (px, py, ang, s) => { x.save(); x.translate(px, py); x.rotate(ang); x.beginPath();
+    x.moveTo(-s, -s * .7); x.quadraticCurveTo(-s * .3, -s * .1, 0, 0); x.quadraticCurveTo(-s * .3, s * .1, -s, s * .7);
+    x.stroke(); x.restore(); };
+  return p => {
     t += .016;
     const step = Math.min(3, p * 4 | 0);
     says.forEach((s, i) => s.classList.toggle("on", i === step));
     dots.forEach((d, i) => d.classList.toggle("on", i === step));
     x.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H / 2, m = Math.min(W, H);
-    const shown = p < .25 ? 1 : Math.min(nodes.length, 1 + ((p - .25) / .5) * nodes.length | 0);
-    const pull = Math.max(0, (p - .75) / .25);  // last part: everything spirals into one model
-    // brain glow grows with progress
-    const g = x.createRadialGradient(cx, cy, 0, cx, cy, m * (.08 + .18 * p));
-    g.addColorStop(0, `rgba(96,165,250,${.35 + .4 * p})`); g.addColorStop(1, "rgba(96,165,250,0)");
-    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, m * (.08 + .18 * p), 0, 7); x.fill();
+    const shown = p < .25 ? 1 : Math.min(birds.length, 1 + ((p - .25) / .5) * birds.length | 0);
+    const pull = Math.max(0, (p - .72) / .28);
+    const rad = m * (.06 + .2 * p + .12 * pull);
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    g.addColorStop(0, `rgba(246,215,155,${.25 + .5 * p})`); g.addColorStop(.4, `rgba(227,180,100,${.12 + .25 * p})`); g.addColorStop(1, "rgba(217,114,60,0)");
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, rad, 0, 7); x.fill();
+    x.lineCap = "round";
     for (let i = 0; i < shown; i++) {
-      const n = nodes[i], rr = n.r * (1 - pull * .85) + Math.sin(t + n.ph) * 6 * devicePixelRatio;
-      const aa = n.a + pull * 2.5 + t * .05;
+      const b = birds[i], rr = b.r * (1 - pull * .9) + Math.sin(t * b.sp + b.ph) * 8 * dpr;
+      const aa = b.a + pull * 3 + t * .06 * b.sp;
       const px = cx + Math.cos(aa) * rr, py = cy + Math.sin(aa) * rr;
-      if (i) { x.strokeStyle = `rgba(160,180,255,${.08 + .18 * p})`; x.lineWidth = devicePixelRatio;
-        x.beginPath(); x.moveTo(cx, cy); x.lineTo(px, py); x.stroke();
-        // data pulses travelling to the center
-        const k = (t * .6 + n.ph) % 1;
-        x.fillStyle = n.c; x.globalAlpha = .9;
-        x.beginPath(); x.arc(px + (cx - px) * k, py + (cy - py) * k, 1.6 * devicePixelRatio, 0, 7); x.fill();
-        x.globalAlpha = 1; }
-      x.fillStyle = n.c; x.beginPath();
-      x.arc(px, py, (i ? 3.2 : 9) * devicePixelRatio, 0, 7); x.fill();
+      if (!i) { x.fillStyle = "#fff1d0"; x.beginPath(); x.arc(px, py, 6 * dpr, 0, 7); x.fill(); continue; }
+      x.strokeStyle = `rgba(227,180,100,${.05 + .1 * p})`; x.lineWidth = dpr;
+      x.beginPath(); x.moveTo(cx, cy); x.lineTo(px, py); x.stroke();
+      const k = (t * .5 * b.sp + b.ph) % 1;
+      x.fillStyle = b.c; x.beginPath(); x.arc(px + (cx - px) * k, py + (cy - py) * k, 1.3 * dpr, 0, 7); x.fill();
+      x.strokeStyle = b.c; x.lineWidth = 1.6 * dpr;
+      bird(px, py, aa + Math.PI / 2, (5 + Math.sin(t * 6 + b.ph) * 1.5) * dpr);
     }
   };
 })();
 
-// one scroll loop for progress bar, parallax orbs, story section and the "free" fill
-const freeH = document.querySelector(".free h2"), prog = document.getElementById("prog");
-const orbs = [...document.querySelectorAll(".orb")], buildSec = document.getElementById("build");
+const freeH = document.querySelector(".free h2"), prog = $("prog"), buildSec = $("build");
 function frame() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${max ? y / max : 0})`;
-  orbs.forEach(o => o.style.transform = `translateY(${y * o.dataset.speed}px)`);
   const r = buildSec.getBoundingClientRect();
-  build(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))));
+  if (r.bottom > 0 && r.top < innerHeight) build(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))));
   const f = freeH.getBoundingClientRect();
-  const fp = Math.min(1, Math.max(0, (innerHeight - f.top) / (innerHeight * .8)));
-  freeH.style.setProperty("--fill", (fp * 100).toFixed(1) + "%");
+  freeH.style.setProperty("--fill", (Math.min(1, Math.max(0, (innerHeight - f.top) / (innerHeight * .8))) * 100).toFixed(1) + "%");
   if (!reduce) requestAnimationFrame(frame);
 }
-heroNet(); frame();
+heroBird(); build(0); frame();
 if (reduce) addEventListener("scroll", frame);
 
-// Live stats come from the coordinator Space; no made-up numbers.
+// Live stats come from the coordinator; no made-up numbers.
 fetch("https://simorgh-lm-coordinator.hf.space/status.json").then(r => r.ok ? r.json() : null).then(s => {
   if (!s) return;
-  document.getElementById("online").textContent = s.online;
-  document.getElementById("hours").textContent = Math.round(s.gpu_hours);
-  document.getElementById("pct").textContent = s.progress.toFixed(1) + "%";
-  document.getElementById("pctBar").style.width = s.progress + "%";
-  document.getElementById("statusNote").hidden = true;
+  $("online").textContent = s.online;
+  $("hours").textContent = Math.round(s.gpu_hours);
+  $("pct").textContent = s.progress.toFixed(1) + "%";
+  $("pctBar").style.width = s.progress + "%";
+  $("statusNote").hidden = true;
   const esc = t => String(t).replace(/[<>&"]/g, "");
-  if (s.contributors?.length) document.getElementById("fameBody").innerHTML =
+  if (s.contributors?.length) $("fameBody").innerHTML =
     s.contributors.map((c,i) => `<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${Math.round(c.hours)}</td></tr>`).join("");
 }).catch(() => {});
 </script>

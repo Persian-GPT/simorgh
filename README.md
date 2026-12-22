@@ -8,7 +8,7 @@
 
 تا الان همه‌چیز روی یه لپ‌تاپ (RTX 5060 با ۸ گیگ حافظه) و Colab رایگان آموزش دیده. قدم بعد، یه مدل ۱ تا ۲ میلیارد پارامتری است که با **کارت گرافیک داوطلب‌ها** ساخته می‌شه و مثل بقیه‌ی پروژه، رایگان و بازمتن منتشر می‌شه.
 
-**[امتحانش کن](https://huggingface.co/spaces/simorgh-lm/chat)** · **[وزن‌های مدل](https://huggingface.co/simorgh-lm)** · **[سایت پروژه](https://persian-gpt.github.io/simorgh/)** · [English](#english)
+**[امتحانش کن](https://persian-gpt.github.io/simorgh/chat/)** · **[وزن‌های مدل](https://huggingface.co/simorgh-lm)** · **[سایت پروژه](https://persian-gpt.github.io/simorgh/)** · [English](#english)
 
 ## وضعیت
 
@@ -94,7 +94,7 @@ python chat.py
 ## چطوری کمک کنم؟
 
 - **کارت گرافیک:** اگه کارت NVIDIA با ۸ گیگ حافظه یا بیشتر داری، می‌تونی با [برنامه‌ی داوطلب](volunteer/README.md) بخشی از وقت کارتت رو قرض بدی. آموزش گروهی به‌زودی شروع می‌شه.
-- **امتحان کردن:** با [دمو](https://huggingface.co/spaces/simorgh-lm/chat) حرف بزن و جواب‌های بد رو توی Issues بفرست.
+- **امتحان کردن:** با [دمو](https://persian-gpt.github.io/simorgh/chat/) حرف بزن و جواب‌های بد رو توی Issues بفرست.
 - **کد:** Pull Request همیشه خوش‌اومده.
 - یه ⭐ هم بدی، پروژه بیشتر دیده می‌شه.
 
@@ -116,7 +116,7 @@ A Persian language model where everything is built from scratch: the tokenizer, 
 
 So far it has been trained on one laptop (RTX 5060, 8 GB) plus free Colab. The next step is a 1–2B-parameter model trained on **GPUs lent by volunteers**, released free and open source like the rest of the project.
 
-**[Try it](https://huggingface.co/spaces/simorgh-lm/chat)** · **[Model weights](https://huggingface.co/simorgh-lm)** · **[Project site](https://persian-gpt.github.io/simorgh/)**
+**[Try it](https://persian-gpt.github.io/simorgh/chat/)** · **[Model weights](https://huggingface.co/simorgh-lm)** · **[Project site](https://persian-gpt.github.io/simorgh/)**
 
 ## Status
 
@@ -185,7 +185,7 @@ All settings live in `config.py`.
 ## How to help
 
 - **GPU time:** if you have an NVIDIA GPU with 8 GB or more, the [volunteer app](volunteer/README.md) lets you lend part of its time. Group training starts soon.
-- **Testing:** chat with the [demo](https://huggingface.co/spaces/simorgh-lm/chat) and report bad answers in Issues.
+- **Testing:** chat with the [demo](https://persian-gpt.github.io/simorgh/chat/) and report bad answers in Issues.
 - **Code:** pull requests are welcome.
 - A ⭐ helps more people find the project.
 

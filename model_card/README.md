@@ -23,7 +23,7 @@ datasets:
 
 یه مدل زبانی فارسی که **کاملاً از صفر** ساخته شده: توکنایزر، معماری و آموزش. هیچ مدل یا وزن آماده‌ای استفاده نشده. کل آموزش روی یه لپ‌تاپ (RTX 5060، ۸ گیگ) و Colab رایگان انجام شده.
 
-[امتحانش کن](https://huggingface.co/spaces/simorgh-lm/chat) · [کد](https://github.com/Persian-GPT/simorgh) · https://persian-gpt.github.io/simorgh/(https://persian-gpt.github.io/simorgh/)
+[امتحانش کن](https://persian-gpt.github.io/simorgh/chat/) · [کد](https://github.com/Persian-GPT/simorgh) · [سایت](https://persian-gpt.github.io/simorgh/)
 
 **محدودیت:** مدل کوچیکه. فارسی روان می‌نویسه ولی خیلی از حرف‌هاش از نظر محتوا غلطه. برای کار جدی یا اطلاعات مهم ازش استفاده نکن.
 

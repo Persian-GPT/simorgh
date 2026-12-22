@@ -4,6 +4,8 @@
   python volunteer/aggregate.py once                    # read volunteers' pull requests once
   python volunteer/aggregate.py loop                    # same, every 10 minutes
   python volunteer/aggregate.py pause | resume          # ask volunteers' apps to wait / go on
+  python volunteer/aggregate.py sync path/to/newer.pt   # replace the shared model with a newer own checkpoint
+  FOLLOW=path/to/best.pt ... loop                       # loop also syncs whenever that file gets a newer step
 
 Volunteers send `delta = global - local` after INNER_STEPS of AdamW (DiLoCo). Each result arrives as a
 pull request on the inbox repo. Good ones are averaged (one version behind counts half), the average is
@@ -36,6 +38,7 @@ MAX_REL_NORM = 0.5           # a result may not move the model by more than half
 MAX_VAL_WORSE = 0.05         # with VAL_BIN: the result alone may not raise validation loss by more than this
 TARGET_TOKENS = float(os.environ.get("TARGET_TOKENS", 4e10))
 ACTIVE_WINDOW = 3 * 3600     # "online" on the site = sent a result in the last 3 hours
+FOLLOW_EVERY = int(os.environ.get("FOLLOW_EVERY", 3600))  # loop + FOLLOW: sync with own training at most hourly
 DATASET, SUBSET = "HuggingFaceFW/fineweb-2", "data/fas_Arab/train/"
 torch.set_num_threads(2)     # keep the laptop responsive
 
@@ -122,11 +125,53 @@ class Owner:
             groups = 2645
         self.state = {"version": 0, "inner_steps": INNER_STEPS, "dataset": DATASET, "files": files,
                       "row_groups_per_file": groups, "groups_per_task": 4, "min_app": 2, "paused": False,
-                      "rounds": 0, "tokens": 0, "gpu_hours": 0.0, "contributors": {}}
+                      "rounds": 0, "tokens": 0, "gpu_hours": 0.0, "contributors": {},
+                      "source_step": ckpt.get("step")}
         self.publish(master, "starting model (version 0)")
         self.save_private()
         print(f"Version 0 published: {sum(v.numel() for v in master['model'].values()) / 1e6:.1f}M parameters, "
               f"{len(files)} data files.")
+
+    def sync(self, src):
+        """Replace the shared model with a newer checkpoint of the owner's own training run."""
+        if not self.state:
+            sys.exit("Not started yet: run init first.")
+        ckpt = torch.load(src, map_location="cpu", weights_only=False)
+        master = torch.load(WORK / "master.pt", map_location="cpu", weights_only=False)
+        if ckpt["model_args"] != master["model_args"]:
+            sys.exit("The new checkpoint has a different model size; start over with init instead.")
+        step = ckpt.get("step")
+        if step is not None and step <= self.state.get("source_step", -1):
+            print(f"Already at step {self.state['source_step']}; nothing to do.")
+            return False
+        master["model"] = {k: v.float() for k, v in ckpt["model"].items() if k != "head.weight"}
+        torch.save(master, WORK / "master.pt")
+        (WORK / "momentum.pt").unlink(missing_ok=True)
+        (WORK / "pending.pt").unlink(missing_ok=True)
+        self.private.update(pending=[], first=None, synced_at=time.time())
+        self.state["version"] += 1
+        self.state["source_step"] = step
+        self.publish(master, f"version {self.state['version']}: synced with training step {step}")
+        self.save_private()
+        print(f"Published version {self.state['version']} from training step {step}.", flush=True)
+        return True
+
+    def follow(self, path):
+        """In loop mode with FOLLOW=<checkpoint>: sync when that file has a newer step, at most every FOLLOW_EVERY s."""
+        p = Path(path)
+        if not p.exists() or not self.state:
+            return
+        age = time.time() - p.stat().st_mtime
+        if age < 120 or p.stat().st_mtime <= self.private.get("follow_mtime", 0):
+            return   # still being written, or already looked at
+        if time.time() - self.private.get("synced_at", 0) < FOLLOW_EVERY:
+            return
+        copy = WORK / "follow.pt"
+        copy.write_bytes(p.read_bytes())
+        self.private["follow_mtime"] = p.stat().st_mtime
+        self.save_private()
+        self.sync(copy)
+        copy.unlink(missing_ok=True)
 
     def set_paused(self, paused):
         self.state["paused"] = paused
@@ -256,10 +301,15 @@ if __name__ == "__main__":
         owner.init(sys.argv[2])
     elif cmd == "once":
         owner.once()
+    elif cmd == "sync" and len(sys.argv) == 3:
+        owner.sync(sys.argv[2])
     elif cmd == "loop":
         while True:
             try:
-                Owner().once()
+                o = Owner()
+                if os.environ.get("FOLLOW"):
+                    o.follow(os.environ["FOLLOW"])
+                o.once()
             except Exception as e:
                 print(f"error: {e!s:.200}", flush=True)
             time.sleep(600)

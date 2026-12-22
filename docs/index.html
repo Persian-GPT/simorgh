@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سیمرغ · مدل زبانی فارسی مردمی</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+  :root{
+    --bg:#07080c;--bg2:#0d1017;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);
+    --ink:#f2f4f8;--mute:#98a1b3;--a1:#34d399;--a2:#60a5fa;--a3:#a78bfa;
+    --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.95;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:auto;padding:0 24px}
+
+  /* background glow + grid */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 80% -5%,rgba(96,165,250,.18),transparent 70%),
+      radial-gradient(500px 380px at 10% 10%,rgba(52,211,153,.14),transparent 70%),
+      radial-gradient(700px 500px at 50% 110%,rgba(167,139,250,.12),transparent 70%)}
+  .bg::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%);opacity:.5}
+
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,8,12,.6);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800}
+  .logo i{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-style:normal;color:#06110c;font-size:15px}
+  .links{display:flex;align-items:center;gap:22px}
+  .links a{color:var(--mute);text-decoration:none;font-size:14px;transition:.2s}
+  .links a:hover{color:var(--ink)}
+  .lang{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-size:13px}
+  @media(max-width:720px){.links a{display:none}}
+
+  header{padding:110px 0 90px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font-size:13px;margin-bottom:26px}
+  .pill b{width:8px;height:8px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  h1{font-size:clamp(32px,6vw,62px);line-height:1.45;margin:0 auto 22px;font-weight:900;max-width:900px;letter-spacing:-.5px}
+  h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--mute);font-size:clamp(15px,2vw,18px);max-width:640px;margin:0 auto 38px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;text-decoration:none;font-weight:700;margin:6px;transition:.25s}
+  .btn.main{background:var(--grad);color:#06110c;box-shadow:0 10px 40px -10px rgba(96,165,250,.6)}
+  .btn.main:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(96,165,250,.8)}
+  .btn.alt{border:1px solid var(--line);background:var(--card)}
+  .btn.alt:hover{border-color:rgba(255,255,255,.25)}
+
+  section{padding:80px 0}
+  .head{text-align:center;margin-bottom:44px}
+  .eyebrow{color:var(--a1);font-size:13px;font-weight:700;letter-spacing:1px}
+  h2{font-size:clamp(24px,3.5vw,36px);margin:6px 0 0;font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.25s;position:relative;overflow:hidden}
+  .card:hover{border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
+  .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:rgba(96,165,250,.12);font-size:22px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p,.card li{color:var(--mute);font-size:15px}
+  .card ul,.card ol{padding-inline-start:20px;margin:0}
+
+  .stat .num{font-size:44px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.3}
+  .stat .lbl{color:var(--mute);font-size:14px}
+  .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;background:var(--grad);width:0;transition:width 1s}
+  .note{text-align:center;color:var(--mute);font-size:14px;margin-top:22px}
+
+  .steps{counter-reset:s}
+  .steps li{list-style:none;position:relative;padding-inline-start:38px;margin-bottom:12px}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:8px;background:var(--grad);color:#06110c;font-weight:800;font-size:13px;display:grid;place-items:center}
+  .steps{padding:0!important}
+
+  .safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .safe div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .safe span{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(52,211,153,.12);display:grid;place-items:center}
+  .safe p{margin:0;color:var(--mute)}
+
+  table{width:100%;border-collapse:collapse}
+  td,th{padding:14px 18px;text-align:start}
+  th{color:var(--mute);font-weight:500;font-size:14px;border-bottom:1px solid var(--line)}
+  tbody tr+tr td{border-top:1px solid var(--line)}
+  .empty{color:var(--mute);text-align:center!important;padding:36px!important}
+
+  .timeline{position:relative;max-width:640px;margin:auto}
+  .timeline::before{content:"";position:absolute;inset-inline-start:13px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a1),var(--a3))}
+  .tl{position:relative;padding-inline-start:46px;margin-bottom:26px}
+  .tl::before{content:"";position:absolute;inset-inline-start:6px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--a2)}
+  .tl.next::before{border-color:var(--a3);border-style:dashed}
+  .tl b{display:block}
+  .tl p{margin:2px 0 0;color:var(--mute)}
+  .story{max-width:640px;margin:0 auto 36px;text-align:center;color:var(--mute)}
+
+  .lk{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:700}
+  .lk .ico{margin:0}
+  .cta{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:56px 24px;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:-1px;background:radial-gradient(400px 200px at 50% 0%,rgba(96,165,250,.2),transparent);pointer-events:none}
+  footer{padding:36px 0;color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+
+  .anim .reveal{opacity:0;transform:translateY(24px);transition:.7s}
+  .anim .reveal.in{opacity:1;transform:none}
+
+  /* scroll progress */
+  #prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:20;background:var(--grad);transform-origin:right;transform:scaleX(0)}
+  [dir=ltr] #prog{transform-origin:left}
+
+  /* hero particles */
+  #heroNet{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+  header{position:relative}
+  .hero-in>*{animation:rise .9s both}
+  .hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}
+  .hero-in>*:nth-child(4),.hero-in>*:nth-child(5){animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(6px)}}
+  .scrollhint{margin-top:50px;color:var(--mute);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scrollhint i{width:22px;height:36px;border:2px solid var(--line);border-radius:12px;position:relative}
+  .scrollhint i::after{content:"";position:absolute;top:6px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--a1);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(12px);opacity:0}}
+
+  /* scrollytelling: the model gets built as you scroll */
+  .scrolly{height:420vh;position:relative}
+  .sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+  #buildNet{position:absolute;inset:0;width:100%;height:100%}
+  .say{position:relative;text-align:center;pointer-events:none;max-width:760px;padding:0 20px}
+  .say div{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(40px) scale(.96);transition:.6s;font-size:clamp(26px,4.5vw,50px);font-weight:900;line-height:1.5}
+  .say div.on{opacity:1;transform:none}
+  .say div{text-shadow:0 2px 24px #000,0 0 8px #000}
+  .say div small{display:block;font-size:.38em;font-weight:500;color:#d6dbe6;margin-top:10px}
+  .say{height:220px;width:100%}
+  .stepdots{position:absolute;bottom:40px;display:flex;gap:10px}
+  .stepdots b{width:8px;height:8px;border-radius:50%;background:var(--line);transition:.3s}
+  .stepdots b.on{background:var(--a1);width:26px;border-radius:4px}
+
+  /* big "free" statement that fills as you scroll */
+  .free{padding:140px 0;text-align:center}
+  .free h2{font-size:clamp(40px,9vw,120px);line-height:1.25;font-weight:900;margin:0;
+    background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3)) no-repeat,linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12));
+    background-size:var(--fill,0%) 100%,100% 100%;background-position:right;-webkit-background-clip:text;background-clip:text;color:transparent}
+  [dir=ltr] .free h2{background-position:left}
+  .free p{color:var(--mute);font-size:clamp(16px,2.2vw,22px);max-width:720px;margin:26px auto 0}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+  .chips span{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
+
+  /* cards slide in from alternating sides */
+  .anim .fly{opacity:0;transition:.8s cubic-bezier(.2,.8,.2,1)}
+  .anim .fly:nth-child(odd){transform:translateX(80px) rotate(3deg)}
+  .anim .fly:nth-child(even){transform:translateX(-80px) rotate(-3deg)}
+  .anim .fly.in{opacity:1;transform:none}
+
+  /* floating orbs drifting with scroll (parallax) */
+  .orb{position:fixed;border-radius:50%;filter:blur(60px);z-index:-1;pointer-events:none;opacity:.35}
+  .o1{width:320px;height:320px;background:var(--a1);top:30%;right:-120px}
+  .o2{width:260px;height:260px;background:var(--a3);top:70%;left:-100px}
+
+  /* without JS: show the story as plain text, nothing hidden */
+  html:not(.anim) .scrolly{height:auto;padding:60px 0}
+  html:not(.anim) .sticky{position:relative;height:auto;display:block}
+  html:not(.anim) #buildNet,html:not(.anim) .stepdots{display:none}
+  html:not(.anim) .say{height:auto}
+  html:not(.anim) .say div{position:relative;opacity:1;transform:none;margin:30px 0}
+  html:not(.anim) .free h2{--fill:100%}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scrolly{height:auto}.sticky{position:relative}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div id="prog"></div>
+<div class="orb o1" data-speed="-0.25"></div>
+<div class="orb o2" data-speed="0.18"></div>
+
+<nav><div class="wrap">
+  <div class="logo"><i>س</i><span data-t="brand">سیمرغ</span></div>
+  <div class="links">
+    <a href="#status" data-t="nStatus">وضعیت</a>
+    <a href="#help" data-t="nHelp">کمک</a>
+    <a href="#safe" data-t="nSafe">امنیت</a>
+    <a href="#story" data-t="nStory">داستان</a>
+    <button class="lang" id="lang">English</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+  <header class="hero-in">
+    <canvas id="heroNet"></canvas>
+    <div class="pill"><b></b><span data-t="pill">از صفر · بازمتن · رایگان</span></div>
+    <h1 data-t="hero">اولین مدل زبانی فارسی که با <span>کارت گرافیک مردم</span> ساخته می‌شه</h1>
+    <p class="sub" data-t="heroSub">بدون هیچ مدل یا وزن آماده. تو کارتت رو قرض می‌دی، ما با هم یه مدل فارسی می‌سازیم که مال همه‌ست.</p>
+    <a class="btn main" id="demoLink" href="#" data-t="try">امتحانش کن ←</a>
+    <a class="btn alt" href="#help" data-t="lend">کارتت رو قرض بده</a>
+    <div class="scrollhint"><i></i><span data-t="scroll">پایین برو و ببین چطوری ساخته می‌شه</span></div>
+  </header>
+</div>
+
+<section class="scrolly" id="build">
+  <div class="sticky">
+    <canvas id="buildNet"></canvas>
+    <div class="say">
+      <div data-step="0"><span data-t="b0">همه‌چی با یه لپ‌تاپ شروع شد<small>یه کارت گرافیک، یه مدل کوچیک فارسی</small></span></div>
+      <div data-step="1"><span data-t="b1">بعد تو اومدی<small>کارت‌های گرافیک مردم، از هر شهری، به هم وصل می‌شن</small></span></div>
+      <div data-step="2"><span data-t="b2">هزاران ساعت کار گروهی<small>هر کارت یه تکه از مدل رو آموزش می‌ده</small></span></div>
+      <div data-step="3"><span data-t="b3">سی مرغ، یه سیمرغ<small>همه‌ی کارت‌ها با هم یه مدل فارسی می‌شن؛ رایگان و بازمتن</small></span></div>
+    </div>
+    <div class="stepdots"><b></b><b></b><b></b><b></b></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="free" id="free">
+    <h2 data-t="freeH">مدل نهایی کاملاً رایگان منتشر می‌شه</h2>
+    <p data-t="freeP">وزن‌ها، کد و داده‌ها همه عمومی می‌شن. هر کسی می‌تونه دانلودش کنه، ازش استفاده کنه، روش بسازه یا بهترش کنه؛ بدون هیچ هزینه‌ای، برای همیشه.</p>
+    <div class="chips"><span data-t="c1">🆓 رایگان</span><span data-t="c2">📖 بازمتن</span><span data-t="c3">⬇️ قابل دانلود</span><span data-t="c4">🤝 مال همه</span></div>
+  </section>
+
+  <section id="status" class="reveal">
+    <div class="head"><div class="eyebrow" data-t="eLive">زنده</div><h2 data-t="sStatus">الان کجاییم؟</h2></div>
+    <div class="grid">
+      <div class="card stat"><div class="num" id="online">—</div><div class="lbl" data-t="online">نفر الان آنلاین</div></div>
+      <div class="card stat"><div class="num" id="hours">—</div><div class="lbl" data-t="hours">ساعت کارت گرافیک اهدا شده</div></div>
+      <div class="card stat"><div class="num" id="pct">—</div><div class="lbl" data-t="pct">پیشرفت آموزش</div><div class="bar"><i id="pctBar"></i></div></div>
+    </div>
+    <p class="note" id="statusNote" data-t="noStatus">آمار زنده بعد از شروع آموزش گروهی این‌جا نشون داده می‌شه.</p>
+  </section>
+
+  <section id="help" class="reveal">
+    <div class="head"><div class="eyebrow" data-t="eHelp">مشارکت</div><h2 data-t="sHelp">چطوری کمک کنم؟</h2></div>
+    <div class="grid">
+      <div class="card"><div class="ico">🖥️</div><h3 data-t="minHw">حداقل سخت‌افزار</h3>
+        <ul data-t="hwList"><li>کارت NVIDIA با ۸ گیگ حافظه یا بیشتر</li><li>۱۶ گیگ رم</li><li>۲۰ گیگ فضای خالی</li><li>اینترنت پایدار</li></ul></div>
+      <div class="card"><div class="ico">🪟</div><h3 data-t="win">ویندوز</h3>
+        <ol class="steps" data-t="winSteps"><li>برنامه رو از GitHub دانلود کن</li><li>اجراش کن و حالت کار رو انتخاب کن</li><li>«شروع» رو بزن؛ همین!</li></ol></div>
+      <div class="card"><div class="ico">🐧</div><h3 data-t="linux">لینوکس</h3>
+        <ol class="steps" data-t="linuxSteps"><li>مخزن رو از GitHub بگیر</li><li>دستور نصب README رو اجرا کن</li><li>برنامه رو اجرا کن</li></ol></div>
+    </div>
+    <p class="note" data-t="soon">برنامه‌ی داوطلب در حال ساخته؛ به‌زودی لینکش این‌جا میاد.</p>
+  </section>
+
+  <section id="safe" class="reveal">
+    <div class="head"><div class="eyebrow" data-t="eSafe">خیالت راحت</div><h2 data-t="sSafe">امنیت و شفافیت</h2></div>
+    <div class="safe">
+      <div><span>🧩</span><p data-t="s1">برنامه فقط تکه‌ای از مدل رو آموزش می‌ده و نتیجه رو می‌فرسته؛ کار دیگه‌ای نمی‌کنه.</p></div>
+      <div><span>🔒</span><p data-t="s2">به فایل‌های شخصیت هیچ دسترسی‌ای نداره.</p></div>
+      <div><span>📖</span><p data-t="s3">کدش کامل بازه و هر کسی می‌تونه بخونه‌ش.</p></div>
+      <div><span>⏹️</span><p data-t="s4">هر وقت خواستی با یه کلیک می‌بندیش.</p></div>
+      <div><span>🌙</span><p data-t="s5">حالت «فقط شب‌ها» داره.</p></div>
+      <div><span>⚡</span><p data-t="s6">حالت «حداکثر ۷۰٪ قدرت» داره، چون برق با خودته.</p></div>
+    </div>
+  </section>
+
+  <section id="fame" class="reveal">
+    <div class="head"><div class="eyebrow" data-t="eFame">قدردانی</div><h2 data-t="sFame">جدول افتخار</h2></div>
+    <div class="card" style="padding:0">
+      <table>
+        <thead><tr><th>#</th><th data-t="name">اسم</th><th data-t="gpuH">ساعت کارت</th></tr></thead>
+        <tbody id="fameBody"><tr><td colspan="3" class="empty" data-t="fameEmpty">🏆 اولین کمک‌کننده می‌تونی تو باشی.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="story" class="reveal">
+    <div class="head"><div class="eyebrow" data-t="eStory">از کجا شروع شد</div><h2 data-t="sStory">داستان پروژه</h2></div>
+    <p class="story" data-t="story0">چرا «سیمرغ»؟ توی منطق‌الطیر عطار، پرنده‌ها راه میفتن تا سیمرغ رو پیدا کنن. آخر راه سی تا پرنده می‌رسن و می‌فهمن سیمرغ خودِ همون «سی مرغ»ـه. این مدل هم همینه: هر کارت گرافیک یه پرنده‌ست و همه با هم سیمرغ می‌شن.</p>
+    <p class="story" data-t="story1">این پروژه روی یه لپ‌تاپ شروع شد. همه‌چیز از صفر نوشته شد: توکنایزر، مدل و آموزش. داده‌ها از ویکی‌پدیای فارسی و FineWeb-2 اومدن.</p>
+    <div class="timeline">
+      <div class="tl"><b data-t="t1">مدل ۱۰ میلیونی</b><p data-t="t1p">اولین قدم؛ یاد گرفت فارسی بنویسه.</p></div>
+      <div class="tl"><b data-t="t2">مدل ۳۰ میلیونی</b><p data-t="t2p">با آموزش گفتگو و نظرهای دستی.</p></div>
+      <div class="tl"><b data-t="t3">مدل ۱۰۰ میلیونی</b><p data-t="t3p">روی ۲ میلیارد توکن، با لپ‌تاپ و Colab.</p></div>
+      <div class="tl next"><b data-t="t4">مدل ۱ تا ۲ میلیاردی</b><p data-t="t4p">قدم بعد؛ با کارت گرافیک تو.</p></div>
+    </div>
+  </section>
+
+  <section id="links" class="reveal">
+    <div class="grid">
+      <a class="card lk" id="lGithub" href="#"><div class="ico">💻</div>GitHub</a>
+      <a class="card lk" id="lHf" href="#"><div class="ico">🤗</div>Hugging Face</a>
+      <a class="card lk" id="lTg" href="#"><div class="ico">✈️</div><span data-t="tg">کانال تلگرام</span></a>
+      <a class="card lk" id="lMail" href="#"><div class="ico">✉️</div><span data-t="contact">تماس</span></a>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="cta">
+      <h2 data-t="ctaH">بیا با هم بسازیمش</h2>
+      <p class="sub" style="margin-bottom:24px" data-t="ctaP">هر ساعت کارت گرافیک تو، مدل رو یه قدم جلوتر می‌بره.</p>
+      <a class="btn main" href="#help" data-t="lend">کارتت رو قرض بده</a>
+    </div>
+  </section>
+</div>
+<footer data-t="foot">سیمرغ · کد با مجوز MIT · داده‌ها: ویکی‌پدیای فارسی و FineWeb-2</footer>
+
+<script>
+// Fill these once the accounts exist.
+const LINKS = {demo:"https://huggingface.co/spaces/simorgh-lm/chat", github:"https://github.com/Persian-GPT/simorgh", hf:"https://huggingface.co/simorgh-lm", telegram:"#", contact:"#"};
+for (const [id,k] of [["demoLink","demo"],["lGithub","github"],["lHf","hf"],["lTg","telegram"],["lMail","contact"]])
+  document.getElementById(id).href = LINKS[k];
+
+const EN = {
+  brand:"Simorgh", nStatus:"Status", nHelp:"Help", nSafe:"Safety", nStory:"Story",
+  pill:"From scratch · Open source · Free",
+  hero:"The first Persian language model built with <span>people's GPUs</span>",
+  heroSub:"No pretrained weights. You lend your GPU, together we build a Persian model that belongs to everyone.",
+  try:"Try it →", lend:"Lend your GPU", eLive:"LIVE", sStatus:"Where are we now?",
+  online:"people online now", hours:"GPU hours donated", pct:"training progress",
+  noStatus:"Live stats will appear here once group training starts.",
+  eHelp:"CONTRIBUTE", sHelp:"How can I help?", minHw:"Minimum hardware",
+  hwList:"<li>NVIDIA GPU with 8 GB or more</li><li>16 GB RAM</li><li>20 GB free disk</li><li>Stable internet</li>",
+  win:"Windows", winSteps:"<li>Download the app from GitHub</li><li>Run it and pick a work mode</li><li>Press Start. Done!</li>",
+  linux:"Linux", linuxSteps:"<li>Clone the repo from GitHub</li><li>Run the README install command</li><li>Start the app</li>",
+  soon:"The volunteer app is being built; its link will appear here soon.",
+  eSafe:"PEACE OF MIND", sSafe:"Safety and transparency",
+  s1:"The app only trains a piece of the model and sends the result; nothing else.",
+  s2:"It has no access to your personal files.", s3:"Its code is fully open for anyone to read.",
+  s4:"Close it any time with one click.", s5:"It has a \"nights only\" mode.",
+  s6:"It has a \"max 70% power\" mode, since you pay for the electricity.",
+  eFame:"THANK YOU", sFame:"Hall of fame", name:"Name", gpuH:"GPU hours",
+  fameEmpty:"🏆 You could be the first contributor.",
+  eStory:"HOW IT STARTED", sStory:"Project story",
+  story0:"Why \"Simorgh\"? In Attar's Conference of the Birds, the birds set out to find the Simorgh. Only thirty reach the end, and they discover the Simorgh is themselves: \"si morgh\" means \"thirty birds\". This model is the same: every GPU is a bird, and together they become the Simorgh.",
+  story1:"This project started on one laptop. Everything was written from scratch: tokenizer, model and training. Data comes from Persian Wikipedia and FineWeb-2.",
+  t1:"10M model", t1p:"The first step; it learned to write Persian.",
+  t2:"30M model", t2p:"With chat training and manual feedback.",
+  t3:"100M model", t3p:"2B tokens, laptop plus Colab.",
+  t4:"1-2B model", t4p:"Next step; with your GPU.",
+  tg:"Telegram channel", contact:"Contact",
+  ctaH:"Let's build it together", ctaP:"Every GPU hour you give moves the model one step forward.",
+  foot:"Simorgh · Code under MIT · Data: Persian Wikipedia and FineWeb-2",
+  scroll:"Scroll down and watch it get built",
+  b0:"It all started with one laptop<small>One GPU, one small Persian model</small>",
+  b1:"Then you showed up<small>People's GPUs, from every city, connect together</small>",
+  b2:"Thousands of hours of teamwork<small>Each GPU trains a piece of the model</small>",
+  b3:"Thirty birds, one Simorgh<small>All the GPUs together become one Persian model; free and open source</small>",
+  freeH:"The final model will be released completely free",
+  freeP:"Weights, code and data all go public. Anyone can download it, use it, build on it or improve it; no cost, forever.",
+  c1:"🆓 Free", c2:"📖 Open source", c3:"⬇️ Downloadable", c4:"🤝 Everyone's"
+};
+const FA = {};
+document.querySelectorAll("[data-t]").forEach(e => FA[e.dataset.t] ??= e.innerHTML);
+let en = false;
+document.getElementById("lang").onclick = () => {
+  en = !en;
+  document.documentElement.lang = en ? "en" : "fa";
+  document.documentElement.dir = en ? "ltr" : "rtl";
+  document.getElementById("lang").textContent = en ? "فارسی" : "English";
+  document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = (en ? EN : FA)[e.dataset.t]);
+};
+
+// Fade-in on scroll; content stays visible if anything goes wrong.
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("anim");
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:0});
+  document.querySelectorAll(".reveal").forEach(e => io.observe(e));
+  setTimeout(() => document.querySelectorAll(".reveal").forEach(e => e.classList.add("in")), 1500);
+}
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const COLS = ["#34d399", "#60a5fa", "#a78bfa"];
+
+// cards fly in from alternating sides
+if (!reduce && "IntersectionObserver" in window) {
+  const els = document.querySelectorAll(".grid>.card,.safe>div,.tl");
+  els.forEach(e => e.classList.add("fly"));
+  const fo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.15});
+  els.forEach(e => fo.observe(e));
+  setTimeout(() => els.forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); }), 1500);
+}
+
+// hero: drifting network of nodes
+function heroNet() {
+  const c = document.getElementById("heroNet"), x = c.getContext("2d");
+  let W, H, pts;
+  const size = () => {
+    W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio;
+    pts = Array.from({length: Math.min(70, W / 22 | 0)}, () => ({x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, c: COLS[Math.random() * 3 | 0]}));
+  };
+  size(); addEventListener("resize", size);
+  (function loop() {
+    x.clearRect(0, 0, W, H);
+    const d = 140 * devicePixelRatio;
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], k = Math.hypot(a.x - b.x, a.y - b.y);
+      if (k < d) { x.strokeStyle = `rgba(150,170,255,${.25 * (1 - k / d)})`; x.lineWidth = devicePixelRatio;
+        x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    }
+    for (const p of pts) { x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 2.2 * devicePixelRatio, 0, 7); x.fill(); }
+    if (!reduce) requestAnimationFrame(loop);
+  })();
+}
+
+// scrollytelling: GPUs appear and wire up to a central "brain" as you scroll
+const build = (() => {
+  const sec = document.getElementById("build"), c = document.getElementById("buildNet"), x = c.getContext("2d");
+  const says = [...sec.querySelectorAll(".say div")], dots = [...sec.querySelectorAll(".stepdots b")];
+  let W, H, nodes = [], t = 0;
+  const size = () => {
+    W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio;
+    nodes = Array.from({length: 160}, (_, i) => {
+      const ang = Math.random() * Math.PI * 2, r = (.22 + Math.random() * .3) * Math.min(W, H) * (i ? 1 : 0);
+      return {a: ang, r, order: i / 160, c: COLS[i % 3], ph: Math.random() * 7};
+    });
+  };
+  size(); addEventListener("resize", size);
+  return p => {  // p = 0..1 progress through the section
+    t += .016;
+    const step = Math.min(3, p * 4 | 0);
+    says.forEach((s, i) => s.classList.toggle("on", i === step));
+    dots.forEach((d, i) => d.classList.toggle("on", i === step));
+    x.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2, m = Math.min(W, H);
+    const shown = p < .25 ? 1 : Math.min(nodes.length, 1 + ((p - .25) / .5) * nodes.length | 0);
+    const pull = Math.max(0, (p - .75) / .25);  // last part: everything spirals into one model
+    // brain glow grows with progress
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, m * (.08 + .18 * p));
+    g.addColorStop(0, `rgba(96,165,250,${.35 + .4 * p})`); g.addColorStop(1, "rgba(96,165,250,0)");
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, m * (.08 + .18 * p), 0, 7); x.fill();
+    for (let i = 0; i < shown; i++) {
+      const n = nodes[i], rr = n.r * (1 - pull * .85) + Math.sin(t + n.ph) * 6 * devicePixelRatio;
+      const aa = n.a + pull * 2.5 + t * .05;
+      const px = cx + Math.cos(aa) * rr, py = cy + Math.sin(aa) * rr;
+      if (i) { x.strokeStyle = `rgba(160,180,255,${.08 + .18 * p})`; x.lineWidth = devicePixelRatio;
+        x.beginPath(); x.moveTo(cx, cy); x.lineTo(px, py); x.stroke();
+        // data pulses travelling to the center
+        const k = (t * .6 + n.ph) % 1;
+        x.fillStyle = n.c; x.globalAlpha = .9;
+        x.beginPath(); x.arc(px + (cx - px) * k, py + (cy - py) * k, 1.6 * devicePixelRatio, 0, 7); x.fill();
+        x.globalAlpha = 1; }
+      x.fillStyle = n.c; x.beginPath();
+      x.arc(px, py, (i ? 3.2 : 9) * devicePixelRatio, 0, 7); x.fill();
+    }
+  };
+})();
+
+// one scroll loop for progress bar, parallax orbs, story section and the "free" fill
+const freeH = document.querySelector(".free h2"), prog = document.getElementById("prog");
+const orbs = [...document.querySelectorAll(".orb")], buildSec = document.getElementById("build");
+function frame() {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${max ? y / max : 0})`;
+  orbs.forEach(o => o.style.transform = `translateY(${y * o.dataset.speed}px)`);
+  const r = buildSec.getBoundingClientRect();
+  build(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))));
+  const f = freeH.getBoundingClientRect();
+  const fp = Math.min(1, Math.max(0, (innerHeight - f.top) / (innerHeight * .8)));
+  freeH.style.setProperty("--fill", (fp * 100).toFixed(1) + "%");
+  if (!reduce) requestAnimationFrame(frame);
+}
+heroNet(); frame();
+if (reduce) addEventListener("scroll", frame);
+
+// Live stats come from the coordinator Space; no made-up numbers.
+fetch("https://simorgh-lm-coordinator.hf.space/status.json").then(r => r.ok ? r.json() : null).then(s => {
+  if (!s) return;
+  document.getElementById("online").textContent = s.online;
+  document.getElementById("hours").textContent = Math.round(s.gpu_hours);
+  document.getElementById("pct").textContent = s.progress.toFixed(1) + "%";
+  document.getElementById("pctBar").style.width = s.progress + "%";
+  document.getElementById("statusNote").hidden = true;
+  const esc = t => String(t).replace(/[<>&"]/g, "");
+  if (s.contributors?.length) document.getElementById("fameBody").innerHTML =
+    s.contributors.map((c,i) => `<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${Math.round(c.hours)}</td></tr>`).join("");
+}).catch(() => {});
+</script>
+</body>
+</html>

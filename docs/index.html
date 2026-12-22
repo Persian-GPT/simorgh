@@ -662,8 +662,8 @@ function frame() {
 heroBird(); build(0); frame();
 if (reduce) addEventListener("scroll", frame);
 
-// Live stats come from the coordinator; no made-up numbers.
-fetch("https://simorgh-lm-coordinator.hf.space/status.json").then(r => r.ok ? r.json() : null).then(s => {
+// Live stats are published by the owner's aggregator to the model repo; no made-up numbers.
+fetch("https://huggingface.co/simorgh-lm/simorgh-volunteer/resolve/main/status.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(s => {
   if (!s) return;
   $("online").textContent = s.online;
   $("hours").textContent = Math.round(s.gpu_hours);

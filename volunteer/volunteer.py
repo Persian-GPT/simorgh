@@ -3,9 +3,9 @@
 #
 # Volunteer app: trains a piece of the Persian model on your GPU and uploads only the weight change.
 # It never touches personal files. Its control page opens in the browser at http://127.0.0.1:8090
-import io
 import json
 import os
+import random
 import sys
 import threading
 import time
@@ -16,27 +16,38 @@ from pathlib import Path
 
 import numpy as np
 import pyarrow.parquet as pq
-import requests
 import torch
 from tokenizers import Tokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hub                                 # noqa: E402
 from model import GPT                      # noqa: E402
 from prepare import normalize              # noqa: E402
 from web_data import why_drop              # noqa: E402
 
-COORD = os.environ.get("COORD_URL", "https://simorgh-lm-coordinator.hf.space")
-LOCAL_DIR = os.environ.get("LOCAL_DIR")    # test mode: model and data from a folder
+APP_VERSION = 2
+LOCAL_DIR = hub.LOCAL_DIR                  # test mode: model, data and inbox in a folder
 PORT = int(os.environ.get("VOLUNTEER_PORT", 8090))
-SETTINGS = Path.home() / ".simorgh-volunteer.json"
+SETTINGS = Path(os.environ.get("SIMORGH_SETTINGS", Path.home() / ".simorgh-volunteer.json"))
+ALLOW_CPU = os.environ.get("SIMORGH_ALLOW_CPU") == "1"   # only for testing; CPU training is far too slow
 EOT = "<|endoftext|>"
 BATCH, LR = 16, 3e-4
 
 settings = {"name": "", "nights_only": False, "power": 70}
 if SETTINGS.exists():
     settings.update(json.loads(SETTINGS.read_text("utf-8")))
-run = {"on": False, "status": "خاموش", "log": [], "rounds": 0, "hours": 0.0, "thread": None}
+run = {"on": False, "status": "خاموش", "log": [], "rounds": 0, "hours": 0.0, "thread": None, "user": None}
+
+
+def account():
+    """Hugging Face user name of the saved login, or None."""
+    try:
+        run["user"] = hub.connect().whoami()
+    except Exception:
+        run["user"] = None
+    return run["user"]
 
 
 def log(msg):
@@ -59,13 +70,12 @@ def wait_while_paused():
     return run["on"]
 
 
-def fetch_model(task):
-    if LOCAL_DIR:
-        path = Path(LOCAL_DIR) / "global.pt"
-    else:
-        from huggingface_hub import hf_hub_download
-        path = hf_hub_download(task["model_repo"], "global.pt", force_download=True)
-    return torch.load(path, map_location="cpu", weights_only=False)
+def make_task(state):
+    """A random piece of the public data: a few row groups (about 1,000 documents each) of one file."""
+    file = random.choice(state["files"])
+    first = random.randrange(max(1, state["row_groups_per_file"] - state["groups_per_task"]))
+    return {"version": state["version"], "inner_steps": state["inner_steps"], "dataset": state["dataset"],
+            "file": file, "row_groups": list(range(first, first + state["groups_per_task"]))}
 
 
 def fetch_tokens(task, tok):
@@ -88,16 +98,35 @@ def fetch_tokens(task, tok):
 
 
 def train_round():
-    task = requests.get(f"{COORD}/task", params={"name": settings["name"]}, timeout=60).json()
+    store = hub.connect()
+    state = store.state()
+    if state.get("paused"):
+        log("آموزش گروهی فعلاً متوقفه؛ ۳۰ دقیقه دیگه دوباره سر می‌زنم")
+        time.sleep(1800)
+        return
+    if state.get("min_app", 0) > APP_VERSION:
+        log("نسخه‌ی تازه‌ی برنامه اومده؛ لطفاً از گیت‌هاب دوباره بگیرش")
+        run["on"] = False
+        return
+    task = make_task(state)
     log(f"گرفتن مدل نسخه‌ی {task['version']} ...")
-    ckpt = fetch_model(task)
+    ckpt = torch.load(store.model_file("global.pt"), map_location="cpu", weights_only=False)
+    if ckpt.get("version") != task["version"]:   # cached copy is older than state.json says
+        ckpt = torch.load(store.model_file("global.pt", fresh=True), map_location="cpu", weights_only=False)
+    task["version"] = ckpt.get("version", task["version"])
     tok = Tokenizer.from_str(ckpt["tokenizer"])
     log("آماده کردن داده ...")
     data = fetch_tokens(task, tok)
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device == "cpu" and not ALLOW_CPU:
+        log("کارت گرافیک NVIDIA پیدا نشد؛ با پردازنده خیلی کنده و فایده نداره")
+        run["on"] = False
+        return
     model = GPT(**ckpt["model_args"]).to(device)
-    model.load_state_dict({k: v.float() for k, v in ckpt["model"].items()})
-    start = {k: v.detach().float().cpu().clone() for k, v in model.state_dict().items()}
+    # head.weight is the same table as tok_emb.weight (tied), so it is never sent separately
+    model.load_state_dict({k: v.float() for k, v in ckpt["model"].items() if k != "head.weight"}, strict=False)
+    own = lambda: {k: v for k, v in model.state_dict().items() if k != "head.weight"}  # noqa: E731
+    start = {k: v.detach().float().cpu().clone() for k, v in own().items()}
     T = model.block_size
     if len(data) < T * BATCH + 1:
         log("داده‌ی این تکه کم بود؛ تکه‌ی بعدی")
@@ -146,22 +175,26 @@ def train_round():
         if step % 50 == 0:
             run["status"] = f"آموزش: قدم {step}/{task['inner_steps']} | خطا {loss:.3f}"
         time.sleep(dt * (100 / max(10, settings["power"]) - 1))   # power limit: rest between steps
-    delta = {k: (start[k] - v.detach().float().cpu()).half() for k, v in model.state_dict().items()}
-    buf = io.BytesIO()
-    torch.save(delta, buf)
-    log("فرستادن نتیجه ...")
-    r = requests.post(f"{COORD}/submit", files={"delta": ("delta.pt", buf.getvalue())}, timeout=600,
-                      data={"name": settings["name"], "version": task["version"], "steps": steps,
-                            "tokens": steps * BATCH * T, "gpu_seconds": round(busy, 1)})
-    if r.status_code != 200:
-        log(f"سرور قبول نکرد: {r.text[:100]}")
+    if store.state()["version"] > task["version"] + 1:
+        log("مدل اصلی توی این فاصله دو بار جلو رفته؛ این دور کهنه شد، دور بعد")
         return
+    delta = {k: start[k] - v.detach().float().cpu() for k, v in own().items()}
+    meta = {"version": task["version"], "steps": steps, "tokens": steps * BATCH * T, "gpu_seconds": round(busy, 1),
+            "name": settings["name"], "app": APP_VERSION, "gpu": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
+            "file": task["file"], "row_groups": task["row_groups"]}
+    log("فرستادن نتیجه ...")
+    tag = f"v{task['version']}/{int(time.time())}-{random.randrange(10**6):06d}"
+    num = store.open_pr({f"{tag}.pt": hub.pack(delta), f"{tag}.json": json.dumps(meta, ensure_ascii=False).encode()},
+                        f"result for version {task['version']}")
     run["rounds"] += 1
     run["hours"] += busy / 3600
-    log(f"دور {run['rounds']} فرستاده شد. ممنون! 🙏")
+    log(f"دور {run['rounds']} فرستاده شد (درخواست شماره‌ی {num}). ممنون!")
 
 
 def worker():
+    if not account():
+        log("اول توکن Hugging Face رو وارد کن (پایین همین صفحه)")
+        run["on"] = False
     while run["on"]:
         try:
             if wait_while_paused():
@@ -186,6 +219,10 @@ button{font:inherit;padding:12px 26px;border:0;border-radius:12px;font-weight:bo
 <label><input type="checkbox" id="night"> فقط شب‌ها (۲۲ تا ۸ صبح)</label>
 <label>حداکثر قدرت: <b id="pv"></b>%<input type="range" id="power" min="30" max="100" step="10" style="width:100%"></label>
 <button id="go">شروع</button></div>
+<div class="card"><b>حساب Hugging Face</b><div class="mute" id="acct"></div>
+<div id="tokbox"><p class="mute">نتیجه‌ی کارت با حساب رایگان Hugging Face خودت فرستاده می‌شه. توکن فقط روی همین کامپیوتر ذخیره می‌شه، مثل دستور hf auth login.</p>
+<label>توکن:<input type="text" id="tok" autocomplete="off" spellcheck="false" placeholder="hf_..."></label>
+<button id="login" style="background:#2b3242;color:#eef">ذخیره</button></div></div>
 <div class="card mute">این برنامه فقط یه تکه از مدل رو آموزش می‌ده و «تغییر وزن‌ها» رو می‌فرسته. به فایل‌های شخصیت دسترسی نداره.
 هر وقت خواستی «توقف» رو بزن یا پنجره رو ببند. برق مصرفی با خودته؛ با قدرت کمتر، مصرف کمتر می‌شه.</div>
 <pre id="log"></pre>
@@ -199,7 +236,10 @@ async function tick(){const s=await (await fetch('/state')).json();
  if(first){$('name').value=s.settings.name;$('night').checked=s.settings.nights_only;$('power').value=s.settings.power;first=false}
  $('pv').textContent=$('power').value;$('st').textContent=s.status;
  $('nums').textContent=`دورهای فرستاده‌شده: ${s.rounds} · ساعت کارت: ${s.hours.toFixed(2)} · ${s.device}`;
- $('go').textContent=s.on?'توقف':'شروع';$('go').className=s.on?'on':'';$('log').textContent=s.log.join('\\n')}
+ $('go').textContent=s.on?'توقف':'شروع';$('go').className=s.on?'on':'';$('log').textContent=s.log.join('\\n');
+ $('acct').textContent=s.user?('وصل با حساب '+s.user):'هنوز وصل نیست';$('tokbox').hidden=!!s.user}
+$('login').onclick=async()=>{const r=await (await fetch('/login',{method:'POST',body:JSON.stringify({token:$('tok').value.trim()})})).json();
+ $('tok').value='';$('acct').textContent=r.user?('وصل با حساب '+r.user):'توکن درست نبود';tick()};
 tick();setInterval(tick,3000);
 </script></body></html>"""
 
@@ -219,7 +259,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/state":
             dev = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "بدون کارت گرافیک (پردازنده)"
-            self.send(json.dumps({k: run[k] for k in ("on", "status", "log", "rounds", "hours")}
+            self.send(json.dumps({k: run[k] for k in ("on", "status", "log", "rounds", "hours", "user")}
                                  | {"settings": settings, "device": dev}, ensure_ascii=False))
         else:
             self.send(PAGE, "text/html")
@@ -234,6 +274,16 @@ class Handler(BaseHTTPRequestHandler):
             settings.update(name=str(new.get("name", ""))[:30], nights_only=bool(new.get("nights_only")),
                             power=max(30, min(100, int(new.get("power", 70)))))
             SETTINGS.write_text(json.dumps(settings, ensure_ascii=False), "utf-8")
+        elif self.path == "/login":
+            token = str(json.loads(body or b"{}").get("token", "")).strip()
+            if token.startswith("hf_"):
+                try:
+                    from huggingface_hub import login
+                    login(token=token, add_to_git_credential=False)
+                except Exception:
+                    pass
+            self.send(json.dumps({"user": account()}))
+            return
         elif self.path == "/toggle":
             run["on"] = not run["on"]
             if run["on"] and not (run["thread"] and run["thread"].is_alive()):
@@ -245,6 +295,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    account()
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     url = f"http://127.0.0.1:{PORT}"
     print(f"Volunteer app: {url}  (Ctrl+C to quit)")

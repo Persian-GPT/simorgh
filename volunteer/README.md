@@ -1,6 +1,6 @@
 # برنامه‌ی داوطلب سیمرغ | Simorgh volunteer app
 
-[فارسی](#فارسی) · [English](#english)
+[فارسی](#فارسی) · [English](#english) · [کانال تلگرام / Telegram](https://t.me/SimorghGPT)
 
 ## فارسی
 

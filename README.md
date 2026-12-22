@@ -8,7 +8,7 @@
 
 تا الان همه‌چیز روی یه لپ‌تاپ (RTX 5060 با ۸ گیگ حافظه) و Colab رایگان آموزش دیده. قدم بعد، یه مدل ۱ تا ۲ میلیارد پارامتری است که با **کارت گرافیک داوطلب‌ها** ساخته می‌شه و مثل بقیه‌ی پروژه، رایگان و بازمتن منتشر می‌شه.
 
-**[امتحانش کن](https://persian-gpt.github.io/simorgh/chat/)** · **[وزن‌های مدل](https://huggingface.co/simorgh-lm)** · **[سایت پروژه](https://persian-gpt.github.io/simorgh/)** · [English](#english)
+**[امتحانش کن](https://persian-gpt.github.io/simorgh/chat/)** · **[وزن‌های مدل](https://huggingface.co/simorgh-lm)** · **[سایت پروژه](https://persian-gpt.github.io/simorgh/)** · **[کانال تلگرام](https://t.me/SimorghGPT)** · [English](#english)
 
 ## وضعیت
 
@@ -116,7 +116,7 @@ A Persian language model where everything is built from scratch: the tokenizer, 
 
 So far it has been trained on one laptop (RTX 5060, 8 GB) plus free Colab. The next step is a 1–2B-parameter model trained on **GPUs lent by volunteers**, released free and open source like the rest of the project.
 
-**[Try it](https://persian-gpt.github.io/simorgh/chat/)** · **[Model weights](https://huggingface.co/simorgh-lm)** · **[Project site](https://persian-gpt.github.io/simorgh/)**
+**[Try it](https://persian-gpt.github.io/simorgh/chat/)** · **[Model weights](https://huggingface.co/simorgh-lm)** · **[Project site](https://persian-gpt.github.io/simorgh/)** · **[Telegram channel](https://t.me/SimorghGPT)**
 
 ## Status
 
